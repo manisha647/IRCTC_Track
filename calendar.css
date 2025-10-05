@@ -1,0 +1,434 @@
+/* --- CRITICAL GLOBAL RESET: Ensures no default margins/padding break layout --- */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden; /* Prevents horizontal scrollbar */
+}
+
+/* --- Global Variables and Base Styles --- */
+:root {
+    --irctc-top-blue: #0b2241;   /* Darker Navy for the Helpline bar */
+    --irctc-main-blue: #0d2c56;  /* Main dark blue for the logo/nav bar */
+    --overall-bg: #1a1a1a;       /* Overall dark background */
+    --card-bg: #262626;          /* Card background */
+    --text-light: #fff;
+    --text-muted: #ccc;
+    --action-orange: #ff6600;    /* Primary action color (Orange) */
+    --color-high: #0f8021;       /* Green for high availability */
+    --color-medium: #ffc107;     /* Yellow/Amber for medium availability */
+    --color-low: #ff0000;        /* Red for low availability */
+}
+
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: var(--overall-bg);
+    color: var(--text-light);
+    min-height: 100vh; /* Ensures body takes full height */
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ======================== HEADER STYLES ======================== */
+
+/* 1. TOPMOST BAR (Helpline / Hindi / Login) */
+.top-bar {
+    background-color: var(--irctc-top-blue);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 30px;
+    font-size: 14px;
+    width: 100%; /* Ensures full width due to global reset */
+    z-index: 110;
+}
+
+.top-bar-left span {
+    color: var(--text-light);
+    opacity: 0.9;
+}
+
+.top-bar-right a {
+    color: var(--text-light);
+    opacity: 0.8;
+    margin-left: 20px;
+    transition: opacity 0.2s;
+}
+
+/* 2. MAIN NAV BAR (Logo / Nav Links) */
+.main-nav {
+    background-color: var(--irctc-main-blue);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    width: 100%; /* Ensures full width due to global reset */
+    z-index: 100;
+}
+
+.nav-left, .logo {
+    display: flex;
+    align-items: center;
+    color: var(--text-light);
+}
+
+.logo i {
+    font-size: 32px;
+    margin-right: 5px;
+}
+
+.tagline {
+    font-size: 13px;
+    opacity: 0.7;
+    margin-left: 15px;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+}
+
+.nav-right a {
+    color: var(--text-light);
+    margin-left: 25px;
+    font-size: 15px;
+    opacity: 0.9;
+    transition: opacity 0.2s;
+}
+
+.icon-link {
+    position: relative;
+    font-size: 18px;
+    margin-left: 15px !important;
+}
+
+.notification {
+    position: absolute;
+    top: -5px; right: -10px;
+    background-color: #ffc107;
+    color: #000;
+    font-size: 10px;
+    padding: 2px 5px;
+    border-radius: 50%;
+    line-height: 1;
+}
+
+/* ======================== MAIN CONTENT AREA ======================== */
+.booking-main-content {
+    max-width: 1200px; /* Limits content width, but headers remain full width */
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centers items like progress bar and cards */
+    padding: 40px 20px 80px;
+}
+
+/* --- Progress Bar Styling --- */
+.progress-bar-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 900px;
+    margin-bottom: 50px;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    color: var(--text-muted);
+    flex: 1; /* Makes steps share space equally */
+}
+
+.step-number {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #444;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.3s;
+    z-index: 2; /* Ensures number is above line */
+}
+
+.step.complete .step-number { background-color: var(--color-high); }
+.step.complete .step-name { color: var(--text-light); }
+.step.active .step-number { background-color: var(--action-orange); color: var(--text-light); }
+.step.active .step-name { color: var(--text-light); font-weight: bold; }
+
+.line {
+    flex-grow: 1; /* Line fills space between steps */
+    height: 2px;
+    background-color: #444;
+    margin: 0 -15px; /* Overlap with step circles */
+    z-index: 1;
+}
+
+.line.active { background-color: var(--action-orange); }
+
+
+/* ======================== FARE SLIDER STYLES ======================== */
+.fare-selector {
+    text-align: center;
+    margin: 20px 0 30px; /* Spacing for the slider */
+    padding-bottom: 10px;
+    border-bottom: 1px solid #333;
+    width: 100%;
+    max-width: 300px; /* Constrain slider width */
+}
+
+.fare-selector label {
+    display: block;
+    margin-bottom: 15px;
+    font-size: 1.1em;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+.fare-value {
+    display: block;
+    font-weight: bold;
+    color: var(--color-high);
+    font-size: 1em;
+    text-align: right; /* Aligns fare value to the right */
+}
+#max-fare {
+    width: 100%;
+    -webkit-appearance: none; /* Hide default slider styles */
+    appearance: none;
+    height: 7px;
+    background: #333; /* Default track color */
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 5px;
+    /* This background is set dynamically by JS for filled track effect */
+}
+
+#max-fare::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--color-high);
+    border: 2px solid var(--overall-bg); /* Contrast border for thumb */
+}
+
+/* ======================== CALENDAR CARD STYLES ======================== */
+.calendar-card {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    width: 90%; /* Responsive width */
+    max-width: 800px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    overflow: hidden; /* Ensures rounded corners */
+}
+
+/* Header Bar: "Select Journey Date" */
+.calendar-header-bar {
+    background-color: var(--irctc-main-blue);
+    padding: 15px 30px;
+    border-bottom: 1px solid #1a1a1a;
+}
+.calendar-header-bar h2 {
+    font-size: 20px;
+    font-weight: 600;
+}
+.journey-details {
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+/* Calendar Navigation (Month display and arrows) */
+.calendar-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px 10px;
+}
+.month-display {
+    font-size: 18px;
+    font-weight: 600;
+}
+.nav-arrow {
+    background: none;
+    border: 1px solid #555;
+    color: var(--text-light);
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.nav-arrow:hover {
+    background-color: #333;
+}
+
+/* Availability Legend */
+.availability-legend {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+.legend-item {
+    display: flex;
+    align-items: center;
+    opacity: 0.9;
+}
+.color-box {
+    width: 15px;
+    height: 15px;
+    border-radius: 2px;
+    margin-right: 8px;
+}
+.color-box.high { background-color: var(--color-high); }
+.color-box.medium { background-color: var(--color-medium); }
+.color-box.low { background-color: var(--color-low); }
+
+
+/* Calendar Grid */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr); /* 7 columns for days */
+    gap: 5px;
+    padding: 0 30px 30px 30px;
+    text-align: center;
+}
+.day-name {
+    padding: 10px 0;
+    font-size: 14px;
+    font-weight: bold;
+    color: #aaa;
+    margin-bottom: 5px;
+}
+.day-cell {
+    width: 100%;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    color: var(--text-light);
+    user-select: none;
+    transition: transform 0.1s, opacity 0.2s;
+}
+
+/* Availability Colors for Day Cells */
+.day-cell.high { background-color: var(--color-high); }
+.day-cell.medium { background-color: var(--color-medium); color: #000; } /* Black text for visibility */
+.day-cell.low { background-color: var(--color-low); }
+.day-cell.active { border: 2px solid var(--text-light); } /* Highlight selected date */
+.day-cell.empty { visibility: hidden; } /* Hides cells that are not part of the month */
+
+
+/* Bottom Navigation Buttons */
+.calendar-footer-nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 30px;
+    background-color: #1f1f1f; /* Darker than card, lighter than body */
+    border-top: 1px solid #333;
+}
+.back-button {
+    background: none;
+    border: none;
+    color: var(--action-orange);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.next-button-bottom {
+    padding: 10px 20px;
+    background-color: var(--action-orange);
+    color: var(--text-light);
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.next-button-bottom:hover {
+    background-color: #e65c00;
+}
+.next-button-bottom a {
+    color: inherit; /* Ensure link text color matches button */
+}
+
+
+/* ======================== MEDIA QUERIES (RESPONSIVENESS) ======================== */
+
+@media (max-width: 768px) {
+    .top-bar, .main-nav {
+        padding: 10px 15px;
+    }
+    .top-bar-right a {
+        margin-left: 10px;
+    }
+    .nav-right a {
+        margin-left: 15px;
+        font-size: 14px;
+    }
+    .tagline {
+        display: none; /* Hide tagline on smaller screens to save space */
+    }
+    .logo i {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 600px) {
+    .calendar-grid {
+        padding: 0 10px 10px 10px;
+        gap: 3px;
+    }
+    .day-name, .day-cell {
+        font-size: 12px;
+        height: 35px;
+    }
+    .calendar-footer-nav {
+        padding: 15px 10px;
+    }
+    .progress-bar-container {
+        flex-wrap: wrap; /* Allow steps to wrap on very small screens */
+        gap: 5px 15px;
+        margin-bottom: 30px;
+    }
+    .line {
+        width: 40px;
+    }
+    .step-name {
+        font-size: 0.7em;
+    }
+    .calendar-card {
+        width: 95%; /* Make card slightly wider on small screens */
+    }
+    .calendar-header-bar, .calendar-nav, .availability-legend {
+        padding: 15px 15px;
+    }
+    .availability-legend {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start; /* Align legend items to left */
+        margin-bottom: 15px;
+    }
+    .month-display {
+        font-size: 16px;
+    }
+}

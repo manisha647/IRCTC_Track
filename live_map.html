@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRCTC - Live Train Tracking</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin=""/>
+
+    <style>
+        :root {
+            --irctc-dark-blue: #002347;
+            --irctc-orange: #FF5722;
+            --irctc-light-gray: #f4f4f4;
+            --irctc-medium-gray: #444;
+            --irctc-text-color: #fff;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--irctc-dark-blue);
+            color: var(--irctc-text-color);
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background-color: #000;
+            color: #ccc;
+            padding: 8px 20px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85em;
+        }
+        .top-bar-right a {
+            color: #ccc;
+            margin-left: 15px;
+            text-decoration: none;
+        }
+
+        /* Main Nav */
+        .main-nav {
+            background-color: var(--irctc-dark-blue);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--irctc-orange);
+        }
+        .logo a {
+            color: var(--irctc-orange);
+            font-size: 1.5em;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .tagline {
+            font-size: 0.75em;
+            margin-left: 10px;
+            color: #ccc;
+        }
+        .nav-right a {
+            color: var(--irctc-text-color);
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 0.9em;
+        }
+        .icon-link {
+            position: relative;
+        }
+        .notification {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: red;
+            border-radius: 50%;
+            padding: 2px 5px;
+            font-size: 0.7em;
+            line-height: 1;
+        }
+
+        /* Main Content */
+        .tracking-main-content {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .main-title {
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+        }
+
+        /* Grid Layout */
+        .tracking-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .card {
+            background-color: #1a1a1a;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Live Map Card */
+        .live-map-card h2 {
+            color: var(--irctc-orange);
+            font-size: 1.2em;
+            margin-top: 0;
+        }
+        .map-placeholder {
+            border: 1px solid #555;
+            /* CRITICAL: Ensure the map container has a fixed size */
+            width: 100%; 
+            height: 450px; 
+            margin-bottom: 15px;
+        }
+        #live-train-map {
+            width: 100%;
+            height: 100%;
+            border-radius: 4px;
+        }
+        .map-legend {
+            font-size: 0.9em;
+            padding: 10px 0;
+            border-top: 1px solid #333;
+        }
+        .map-legend ul {
+            list-style: none;
+            padding: 0;
+            margin: 5px 0 0;
+            display: flex;
+            gap: 20px;
+        }
+        .legend-origin::before { content: '●'; color: #004D99; margin-right: 5px; }
+        .legend-destination::before { content: '■'; color: #FF5722; margin-right: 5px; }
+        .legend-train::before { content: '▲'; color: #004D99; margin-right: 5px; }
+
+        /* Info Sidebar Cards */
+        .info-sidebar .card h2 {
+            color: var(--irctc-light-gray);
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+        }
+        .info-detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 0.95em;
+            border-bottom: 1px dotted #333;
+        }
+        .info-detail-row:last-of-type {
+            border-bottom: none;
+        }
+        .info-label {
+            color: #aaa;
+        }
+        .info-value-highlight {
+            color: var(--irctc-orange);
+            font-weight: bold;
+        }
+        .status-badge {
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        .running-on-time { background-color: #28a745; color: white; }
+        .delayed { background-color: #dc3545; color: white; }
+        .arrived { background-color: #007bff; color: white; }
+
+        .progress-bar-container {
+            background-color: #333;
+            height: 8px;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+        .progress-bar {
+            height: 100%;
+            background-color: var(--irctc-orange);
+            border-radius: 4px;
+        }
+        
+        .current-location-card .info-detail-row {
+            display: block;
+            line-height: 1.5;
+        }
+        .current-location-card .info-value {
+            font-weight: bold;
+            display: block;
+            font-size: 1.1em;
+        }
+        .time-value {
+            font-size: 0.8em;
+            color: #aaa;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* Leaflet Custom Icon Styles */
+        .custom-train-icon {
+            background: none !important;
+            border: none !important;
+        }
+        /* Style for the Font Awesome train icon */
+        .custom-train-icon i {
+            animation: pulse 1s infinite alternate; /* Simple movement effect */
+        }
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--irctc-medium-gray);
+            padding: 30px 20px 10px;
+            color: #ccc;
+            border-top: 5px solid #222;
+        }
+        .footer-section {
+            max-width: 1200px;
+            margin: 0 auto 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #555;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .footer-section h3 {
+            color: var(--irctc-orange);
+            margin-top: 0;
+        }
+        .footer-section p {
+            font-size: 0.9em;
+            max-width: 60%;
+        }
+        .social-icons a {
+            color: white;
+            font-size: 1.5em;
+            margin-left: 15px;
+            text-decoration: none;
+        }
+        .contact-button {
+            background-color: var(--irctc-orange);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .footer-info {
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .info-links a {
+            color: #ccc;
+            margin: 0 10px;
+            text-decoration: none;
+            font-size: 0.8em;
+        }
+        .copyright {
+            margin-top: 15px;
+            font-size: 0.75em;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="top-bar-left">
+            <span>Helpline: 139 | 1800-111-139</span>
+        </div>
+        <div class="top-bar-right">
+            <a href="#"><i class="fas fa-globe"></i> हिंदी</a>
+            <a href="#"><i class="fas fa-user-circle"></i> Login</a>
+        </div>
+    </div>
+
+    <nav class="main-nav">
+        <div class="nav-left">
+            <div class="logo">
+                <a href="home.html"><i class="fas fa-crown"></i> IRCTC</a>
+            </div>
+            <span class="tagline">Indian Railway Catering and Tourism Corporation</span>
+        </div>
+        <div class="nav-right">
+            <a href="#">About</a>
+            <a href="#">Business Details</a>
+            <a href="#">Tender</a>
+            <a href="#">Corporate</a>
+            <a href="#">Coordination</a>
+            <a href="#">Contact Us</a>
+            <a href="#" class="icon-link">
+                <i class="fas fa-bell"></i>
+                <span class="notification">2</span>
+            </a>
+            <a href="#" class="icon-link"><i class="fas fa-user-circle"></i></a>
+        </div>
+    </nav>
+
+    <div class="tracking-main-content">
+        <h1 class="main-title">Geological Map</h1>
+
+        <div class="tracking-grid">
+            
+            <div class="live-map-card card">
+                <h2><i class="fas fa-map-marked-alt"></i>Route view via Map</h2>
+                
+                
+                <div class="map-simulation">
+                    <div class="map-placeholder">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d3637395.2335443487!2d77.4596135261999!3d27.088761953277587!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e6!4m5!1s0x390cfd89a6ebc383%3A0x3143dbb638d60cdc!2sNew%20Delhi%20Railway%20Station%20Retiring%20Rooms%2C%20Ratan%20Lal%20Market%2C%20Kaseru%20Walan%2C%20Ajmeri%20Gate%2C%20New%20Delhi%2C%20Delhi!3m2!1d28.6426028!2d77.21921669999999!4m5!1s0x398e2de6e196cbb3%3A0x1527bb81c5e30918!2sVaranasi%20Junction%20railway%20station%2C%20maa%20surge%20balika%20intermediate%20collage%2C%20Plateform%205%2C%20Railwayganj%20Colony%2C%20Varanasi%2C%20Uttar%20Pradesh!3m2!1d25.3268509!2d82.98632309999999!5e0!3m2!1sen!2sin!4v1759630628806!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        <div id="live-train-map" style="width: 100%; height: 100%;"></div>
+                    </div>
+
+                    <div class="map-legend">
+                        <strong>Legend</strong>
+                        <ul>
+                            <li class="legend-origin">Origin (New Delhi)</li>
+                            <li class="legend-destination">Destination (Kashi)</li>
+                            <li class="legend-train">Train Position (Live/Simulated)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-sidebar">
+                
+                <div class="train-info-card card">
+                    <h2><i class="fas fa-train"></i> Train Information</h2>
+                    <div class="info-detail-row">
+                        <span class="info-label">Train</span>
+                        <span class="info-value">12301 Rajdhani Express</span>
+                    </div>
+                    <div class="info-detail-row">
+                        <span class="info-label">Status</span>
+                        <span class="status-badge running-on-time">Running on Time</span>
+                    </div>
+                    <div class="info-detail-row">
+                        <span class="info-label">Current Speed</span>
+                        <span class="info-value-highlight"><i class="fas fa-tachometer-alt"></i> 110 km/h</span>
+                    </div>
+                    <div class="info-detail-row progress-row">
+                        <span class="info-label">Distance Covered</span>
+                        <span class="info-value">645 km / 1,384 km</span>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: 46.6%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="current-location-card card">
+                    <h2><i class="fas fa-location-arrow"></i> Current Location</h2>
+                    <div class="location-details">
+                        <div class="info-detail-row">
+                            <span class="info-label">Last Station</span>
+                            <span class="info-value">New Delhi</span>
+                            <span class="time-value">Departed at 06:00</span>
+                        </div>
+                        <div class="info-detail-row">
+                            <span class="info-label">Next Station</span>
+                            <span class="info-value" id="next-station-value">Varanasi Jn</span>
+                            <span class="time-value">Expected by 10:40</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> 
+    
+    <footer class="footer">
+        <div class="footer-section connect">
+            <h3>Connect With Us</h3>
+            <p>Connect With Us Today for the Latest Updates and Opportunities.</p>
+            <div class="social-icons">
+                <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+        <div class="footer-section contact">
+            <h3>Contact Us</h3>
+            <p>We're Here for You. Get in Touch Anytime, We're Just a Call or Click Away.</p>
+            <a href="#" class="contact-button">Contact Us →</a>
+        </div>
+        
+        <div class="footer-info">
+            <div class="info-links">
+                <a href="#">About IRCTC</a>
+                <a href="#">Insights</a>
+                <a href="#">Photo Gallery</a>
+                <a href="#">Site Map</a>
+                <a href="#">Our Businesses</a>
+                <a href="#">Vigilance</a>
+                <a href="#">Careers</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Investors</a>
+                <a href="#">Tenders</a>
+                <a href="#">Contact Us</a>
+            </div>
+            <div class="copyright">
+                © Copyright 2024 IRCTC | CIN: L74899DL1999GOI101707 | All Rights Reserved
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-2Pmvv0kuTBOz+S/q1/6R5M8W8iRMoYvGpySjB+azp9I="
+        crossorigin=""></script>
+
+    <script>
+        // ======================================================================
+        // Integrated Leaflet Logic (NO API KEY REQUIRED)
+        // ======================================================================
+
+        let map;
+        let trainMarker;
+
+        // Custom Icons for Leaflet using Font Awesome
+        const trainIconHTML = '<i class="fas fa-train" style="color: #004D99; font-size: 24px; text-shadow: 1px 1px 2px #000;"></i>';
+        const stationIconHTML = '<i class="fas fa-map-marker-alt" style="color: #FF5722; font-size: 24px;"></i>';
+
+        // Leaflet Icon Objects
+        const trainIcon = L.divIcon({ className: 'custom-train-icon', html: trainIconHTML, iconAnchor: [12, 24] });
+        const stationIcon = L.divIcon({ className: 'custom-station-icon', html: stationIconHTML, iconAnchor: [12, 24] });
+
+        // Simulated intermediate coordinates for the New Delhi (NDLS) to Kashi (KEI) route.
+        // [Latitude, Longitude, Station Name]
+        const trainRouteCoordinates = [
+            [28.6439, 77.2212, "New Delhi (NDLS)"],   // Origin
+            [28.2000, 78.0000, "Near Aligarh"],
+            [27.0000, 79.5000, "Near Etawah"],
+            [26.4674, 80.3459, "Kanpur Central (CNB)"], // Major Stop 1
+            [26.0000, 81.3000, "Near Rae Bareli"],
+            [25.5000, 82.5000, "Near Jaunpur"],
+            [25.3268, 82.9863, "Varanasi Jn (BSB)"],
+            [25.3195, 83.0089, "Kashi (KEI)"] // Destination (Kashi)
+        ];
+
+        // SIMULATION VARIABLES
+        let currentStep = 0;
+        const SIMULATION_SPEED = 3000; // Update train position every 3 seconds (faster simulation)
+        let simulationInterval;
+
+        function initMap() {
+            // Check if Leaflet has loaded
+            if (typeof L === 'undefined') {
+                console.error("Leaflet not loaded. Check script sources.");
+                return;
+            }
+
+            // 1. Initialize the Map
+            const startPoint = trainRouteCoordinates[0];
+            
+            // Set maxBounds to keep the user focused on the India region
+            const indiaBounds = L.latLngBounds([5, 68], [37, 98]);
+            
+            map = L.map('live-train-map', { maxBounds: indiaBounds, minZoom: 5, attributionControl: false })
+                  .setView([startPoint[0], startPoint[1]], 6); // Zoom out to see the full route
+
+            // 2. Add Tile Layer (The actual map background from OpenStreetMap)
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: 'Map data &copy; <a href="http://openstreetmap.org">OpenStreetMap</a> contributors',
+                maxZoom: 18,
+            }).addTo(map);
+
+            // 3. Draw the fixed Rail Route
+            const path = trainRouteCoordinates.map(coord => [coord[0], coord[1]]);
+            
+            L.polyline(path, {
+                color: '#FF5722', 
+                weight: 4, 
+                opacity: 0.8,
+                dashArray: '10, 5' // Dashed line for a rail route look
+            }).addTo(map);
+
+            // 4. Place Origin and Destination Markers
+            // Origin (New Delhi)
+            L.marker([trainRouteCoordinates[0][0], trainRouteCoordinates[0][1]], {icon: stationIcon})
+                .addTo(map)
+                .bindPopup(`<b>Origin: ${trainRouteCoordinates[0][2]}</b><br>Departed at 06:00`);
+
+            // Destination (Kashi)
+            L.marker([trainRouteCoordinates.slice(-1)[0][0], trainRouteCoordinates.slice(-1)[0][1]], {icon: stationIcon})
+                .addTo(map)
+                .bindPopup(`<b>Destination: ${trainRouteCoordinates.slice(-1)[0][2]}</b><br>Expected at 14:30`);
+
+            // 5. Initialize the Moving Train Marker
+            trainMarker = L.marker([startPoint[0], startPoint[1]], {icon: trainIcon})
+                .addTo(map)
+                .bindPopup('12301 Rajdhani Express - Live Position').openPopup();
+
+            // 6. Start the "Live" Update Simulation
+            startLiveTracking();
+        }
+
+        function startLiveTracking() {
+            // Set an interval to call the update function periodically
+            simulationInterval = setInterval(updateTrainPosition, SIMULATION_SPEED);
+        }
+
+        function updateTrainPosition() {
+            if (currentStep < trainRouteCoordinates.length) {
+                const newPositionData = trainRouteCoordinates[currentStep];
+                const newLat = newPositionData[0];
+                const newLng = newPositionData[1];
+                const stationName = newPositionData[2];
+                
+                // 1. Move the marker
+                trainMarker.setLatLng([newLat, newLng]);
+                
+                // 2. Pan the map smoothly to the train's new position
+                map.panTo([newLat, newLng], { animate: true, duration: 1.5 }); 
+
+                // 3. Update the Current Location text in the sidebar
+                const locationSpan = document.querySelector('.current-location-card .info-value');
+                const nextStation = trainRouteCoordinates.slice(-1)[0][2];
+                
+                if (currentStep === trainRouteCoordinates.length - 1) {
+                     // Destination reached
+                     locationSpan.textContent = `Arrived at ${stationName}`;
+                     document.querySelector('.status-badge').textContent = 'Arrived';
+                     document.querySelector('.status-badge').className = 'status-badge arrived';
+                     clearInterval(simulationInterval); // Stop the loop
+                } else if (currentStep > 0) {
+                    // Display location between stations
+                    const lastStation = trainRouteCoordinates[currentStep - 1][2];
+                    const upcomingStation = trainRouteCoordinates[currentStep + 1]?.[2] || nextStation;
+                    locationSpan.textContent = `Between ${lastStation} and ${upcomingStation}`;
+                } else {
+                    locationSpan.textContent = `Departed from ${stationName}`;
+                }
+                
+                // Update "Next Station" value
+                const nextStationSpan = document.getElementById('next-station-value');
+                if (currentStep < trainRouteCoordinates.length - 1) {
+                    nextStationSpan.textContent = trainRouteCoordinates[currentStep + 1][2];
+                }
+
+                currentStep++;
+            }
+        }
+
+        // Initialize the map when the window is fully loaded
+        window.onload = initMap;
+    </script>
+</body>
+</html>

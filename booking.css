@@ -1,0 +1,328 @@
+/* Basic Reset & Base Styles (Ensure consistency with previous pages) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #1a1a1a; /* Dark background from the screenshot */
+    color: #fff;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* --- Navigation Bar Styles (Copied from previous examples) --- */
+.top-bar {
+    background-color: #0b2241;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 30px;
+    font-size: 14px;
+}
+
+.top-bar a { margin-left: 20px; color: #fff; opacity: 0.8; }
+.top-bar a:hover { opacity: 1; }
+
+.main-nav {
+    background-color: #0d2c56;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+}
+
+.nav-left, .logo { display: flex; align-items: center; }
+.logo i { font-size: 32px; margin-right: 5px; }
+.tagline { font-size: 13px; opacity: 0.7; margin-left: 15px;}
+.nav-right a { color: #fff; margin-left: 25px; font-size: 15px; opacity: 0.9; }
+.icon-link { position: relative; font-size: 18px; margin-left: 15px !important; }
+.notification {
+    position: absolute;
+    top: -5px; right: -10px;
+    background-color: #ffc107;
+    color: #000;
+    font-size: 10px;
+    padding: 2px 5px;
+    border-radius: 50%;
+    line-height: 1;
+}
+
+/* --- Main Content Layout --- */
+.booking-main-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px 80px;
+}
+
+/* --- Progress Bar Styling --- */
+.progress-bar-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80%;
+    max-width: 900px;
+    margin-bottom: 50px;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    color: #888;
+}
+
+.step-number {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #444;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.step.active .step-number {
+    background-color: #ff6600; /* Active step color */
+    color: #fff;
+}
+
+.step.active .step-name {
+    color: #fff;
+    font-weight: bold;
+}
+
+.line {
+    flex-grow: 1;
+    height: 2px;
+    background-color: #444;
+    margin: 0 -15px; /* Overlap with step circles */
+    z-index: 1;
+}
+
+.line.active {
+    background-color: #ff6600; /* Active line color */
+}
+
+/* --- Search Form Card Styling --- */
+.search-form-card {
+    background-color: #262626; /* Dark card background */
+    padding: 30px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 800px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.search-form-card h2 {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 30px;
+    color: #fff;
+}
+
+.form-row {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 25px;
+}
+
+.input-group {
+    flex: 1;
+    position: relative;
+}
+
+.input-group label {
+    display: block;
+    font-size: 14px;
+    color: #ccc;
+    margin-bottom: 5px;
+}
+
+/* Text Input Styling */
+.input-group input, .input-group select {
+    width: 100%;
+    padding: 12px 15px;
+    background-color: #1a1a1a; /* Very dark input background */
+    border: 1px solid #333;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 16px;
+    -webkit-appearance: none; /* Remove default browser styling for selects */
+    -moz-appearance: none;
+    appearance: none;
+    cursor: pointer;
+}
+
+.input-group input:focus, .input-group select:focus {
+    border-color: #ff6600;
+    outline: none;
+}
+
+/* --- Station Input Specific Styling for Autofill --- */
+.station-input-group {
+    /* Important: This defines the boundary for the absolute positioning of the dropdown */
+    position: relative; 
+    /* This makes the dropdown visually appear contained within the input group boundary */
+    /* We temporarily remove it for this in-box style, as the dropdown needs to overlap the input field itself */
+    /* overflow: hidden; */ 
+}
+
+/* --- Autocomplete Dropdown Styles (In-Box Design) --- */
+.autocomplete-dropdown {
+    position: absolute;
+    /* Adjusted top to sit inside the input area (label is 14px + 5px margin = 19px offset) */
+    top: 36px; 
+    left: 1px; /* Align with the inner edge of the input box */
+    right: 1px;
+    
+    /* Calculate height to fit perfectly inside the input box (50px input height - 1px border) */
+    max-height: 150px; 
+    
+    z-index: 20;
+    
+    background-color: #1a1a1a; /* Same as input background, or slightly lighter for contrast */
+    border: 1px solid #333;
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+    overflow-y: auto;
+    
+    /* Initial state: Hidden */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-5px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.dropdown-item {
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 15px;
+    color: #ccc;
+    border-bottom: 1px solid #333;
+    /* Ensure the list item covers the width of the dropdown */
+    width: 100%; 
+}
+
+.dropdown-item:last-child {
+    border-bottom: none;
+}
+
+.dropdown-item:hover {
+    background-color: #ff6600; /* Highlight color on hover */
+    color: #fff;
+}
+
+/* Show Dropdown on Hover or Focus */
+.station-input-group:hover .autocomplete-dropdown,
+.station-input-group.active-focus .autocomplete-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+
+/* ---------------------------------- */
+
+
+/* Station Inputs Row Specific Styling */
+.station-inputs {
+    align-items: flex-end; /* Align inputs to the bottom */
+}
+
+.swap-button {
+    background-color: #333;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-bottom: 2px;
+}
+
+.swap-button:hover {
+    background-color: #ff6600;
+}
+
+/* Select Group Specific Styling */
+.select-group {
+    position: relative;
+}
+
+.select-icon {
+    position: absolute;
+    right: 15px;
+    bottom: 15px;
+    font-size: 12px;
+    color: #ccc;
+    pointer-events: none;
+}
+
+/* Next Button Styling */
+.next-button {
+    width: 100%;
+    padding: 15px;
+    background-color: #ff6600; /* Orange CTA color */
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 20px;
+}
+
+.next-button:hover {
+    background-color: #e65c00;
+}
+
+/* Media Query for Responsiveness */
+@media (max-width: 600px) {
+    .form-row {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .station-inputs {
+        align-items: stretch;
+    }
+    .swap-button {
+        position: static;
+        margin: 10px auto;
+        width: 100%;
+        border-radius: 4px;
+        height: 35px;
+    }
+    .progress-bar-container {
+        width: 100%;
+        padding: 0 10px;
+        font-size: 12px;
+    }
+    .step-number {
+        width: 25px;
+        height: 25px;
+        font-size: 12px;
+    }
+    /* Adjusted top for mobile in-box design */
+    .autocomplete-dropdown {
+        top: 35px;
+    }
+}

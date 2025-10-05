@@ -1,0 +1,256 @@
+:root {
+    --color-dark-primary: #0d2c56; /* Dark Blue Header/Active Tab */
+    --color-dark-secondary: #1a1a1a; /* Main Body/Input Background */
+    --color-card-bg: #262626;      /* Dark Grey Card Background */
+    --color-orange: #ff6600;        /* CTA Button (Save Changes) */
+    --color-text-light: #fff;      /* Main text color */
+    --color-text-medium: #aaa;     /* Label/Hint text color */
+    --color-border: #444;           /* Input border/separator color */
+}
+
+/* --- Base Layout --- */
+/* Top Bar */
+.top-bar {
+    background-color: #0b1a2c; /* Slightly darker than main nav */
+    color: var(--color-text-light);
+    padding: 8px 50px;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+}
+.top-bar-right a {
+    color: var(--color-text-light);
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+/* Main Navigation Bar */
+.main-nav {
+    background-color: var(--color-dark-primary);
+    padding: 15px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.nav-left, .nav-center, .nav-right {
+    display: flex;
+    align-items: center;
+}
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    margin-right: 15px;
+}
+.tagline {
+    font-size: 12px;
+    color: var(--color-text-medium);
+    margin-right: 40px;
+}
+.nav-center a {
+    color: var(--color-text-light);
+    text-decoration: none;
+    font-size: 14px;
+    margin: 0 15px;
+    padding: 5px 0;
+    transition: color 0.2s;
+}
+.nav-icon-button {
+    background: none;
+    border: none;
+    color: var(--color-text-light);
+    font-size: 18px;
+    margin-left: 20px;
+    cursor: pointer;
+    position: relative;
+}
+.notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: var(--color-orange);
+    color: white;
+    font-size: 10px;
+    border-radius: 50%;
+    padding: 2px 5px;
+    line-height: 1;
+}
+
+/* --- Main Profile Content --- */
+.profile-main-content {
+    width: 90%;
+    max-width: 850px; 
+    margin: 30px auto 50px auto;
+    color: var(--color-text-light);
+}
+
+.page-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+/* --- Profile Tabs Navigation --- */
+.profile-tabs {
+    display: flex;
+    justify-content: flex-start;
+    gap: 0;
+    margin-bottom: 30px;
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: #333; /* Tab bar background */
+    padding: 5px; 
+}
+
+.tab-item {
+    text-decoration: none;
+    color: var(--color-text-medium);
+    padding: 10px 20px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: background-color 0.2s, color 0.2s;
+    border-radius: 4px; 
+    display: flex;
+    align-items: center;
+}
+.tab-item i {
+    margin-right: 8px;
+    font-size: 14px;
+}
+
+/* Active Tab Styling */
+.profile-tabs .tab-item.active {
+    background-color: var(--color-dark-primary); 
+    color: var(--color-text-light);
+    font-weight: 600;
+}
+.profile-tabs .tab-item:hover:not(.active) {
+    background-color: #444;
+    color: var(--color-text-light);
+}
+
+/* --- Profile Card (Personal Information) --- */
+.profile-card {
+    background-color: var(--color-card-bg);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+.card-header-title {
+    background-color: #1a1a1a; /* Darker header background */
+    padding: 15px 30px;
+    border-bottom: 1px solid var(--color-border);
+}
+.card-header-title h2 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* --- Form Styling --- */
+.profile-form {
+    padding: 30px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two columns */
+    gap: 30px;
+    margin-bottom: 25px;
+}
+.form-row.full-width-row {
+    grid-template-columns: 1fr; /* Single column for Aadhaar */
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.input-group label {
+    font-size: 13px;
+    color: var(--color-text-medium);
+    margin-bottom: 8px;
+}
+
+.input-group input {
+    background-color: #1a1a1a; 
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: 12px 15px;
+    color: var(--color-text-light);
+    font-size: 15px;
+    box-sizing: border-box;
+    cursor: default; 
+}
+
+/* Calendar icon positioning for DOB field */
+.input-group .calendar-icon {
+    position: absolute;
+    right: 15px;
+    top: 40px; 
+    color: var(--color-text-medium);
+    font-size: 18px;
+}
+
+/* --- Save Changes Button --- */
+.save-changes-row {
+    grid-column: 1 / -1; 
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 20px;
+}
+
+.cta-button.save-changes-btn {
+    background-color: var(--color-orange);
+    color: var(--color-text-light);
+    border: none;
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+}
+.cta-button.save-changes-btn i {
+    margin-right: 8px;
+}
+.cta-button.save-changes-btn:hover {
+    background-color: #e65c00;
+}
+/* 1. Target the main navigation area and its links */
+.main-nav a {
+    /* Set a base color for all navigation links (if they are not already set) */
+    color: #ffffff; /* Typically white for dark backgrounds */
+    text-decoration: none; /* Remove default underline */
+    transition: color 0.3s; /* Smooth color change on hover */
+}
+
+/* 2. Target the 'IRCTC' text specifically */
+.logo span {
+    /* Force the text color to be white, overriding any inherited styles */
+    color: #ffffff !important; 
+    font-weight: bold;
+    font-size: 1em; /* Make it prominent */
+    letter-spacing: 1px;
+    margin-left: 5px; /* Space from the train icon */
+}
+
+/* 3. Ensure the entire logo area is clickable and provides feedback */
+.nav-left .logo {
+    /* Make sure the logo div itself acts like a pointer when hovered */
+    cursor: pointer;
+    display: flex; /* Align the icon and text nicely */
+    align-items: center;
+    padding: 0 10px;
+    /* Optional: Provide visual feedback when hovering over the clickable area */
+    /* background-color: rgba(255, 255, 255, 0.1); */ 
+}
+
+/* 4. Ensure the train icon is also white */
+.logo i {
+    color: #ffffff;
+    font-size: 1.5em; 
+}

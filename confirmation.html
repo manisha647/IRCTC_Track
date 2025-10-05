@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRCTC Booking Confirmed & Details</title>
+    <link rel="stylesheet" href="confirmation.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="booking-page-body">
+
+    <header class="top-bar">
+        <div class="top-bar-left">
+            <span>Helpline: 139 | 1800-111-139</span>
+        </div>
+        <div class="top-bar-right">
+            <a href="#"><i class="fas fa-globe"></i> हिंदी</a>
+            <a href="#">Login</a>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="nav-left">
+            <div class="logo">
+                <i class="fas fa-train"></i>
+                 <a href="home.html"><span>IRCTC</span></a>
+            </div>
+            <span class="tagline">Indian Railway Catering and Tourism Corporation</span>
+        </div>
+        <div class="nav-right">
+            <a href="#">About</a>
+            <a href="#">Business Details</a>
+            <a href="#">Tender</a>
+            <a href="#">Corporate</a>
+            <a href="#">Coordination</a>
+            <a href="#">Contact Us</a>
+            <a href="#" class="icon-link"><i class="far fa-bell"></i><span class="notification">2</span></a>
+            <a href="#" class="icon-link"><i class="far fa-user-circle"></i></a>
+        </div>
+    </nav>
+
+    <main class="booking-main-content">
+        
+        <div class="progress-bar-container">
+            <div class="step complete">
+                <span class="step-number">1</span>
+                <span class="step-name">Search</span>
+            </div>
+            <div class="line active"></div>
+            <div class="step complete">
+                <span class="step-number">2</span>
+                <span class="step-name">Date</span>
+            </div>
+            <div class="line active"></div>
+            <div class="step complete">
+                <span class="step-number">3</span>
+                <span class="step-name">Train</span>
+            </div>
+            <div class="line active"></div>
+            <div class="step complete">
+                <span class="step-number">4</span>
+                <span class="step-name">Details</span>
+            </div>
+            <div class="line active"></div>
+            <div class="step complete active"> 
+                <span class="step-number">5</span>
+                <span class="step-name">Confirm</span>
+            </div>
+        </div>
+
+        <div class="confirmation-box">
+            <div class="confirmation-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h1>Booking Confirmed!</h1>
+            <p>Your train ticket has been successfully booked</p>
+        </div>
+
+        <div class="booking-card final-details-card">
+    
+   <div class="pnr-box-container">
+    <div class="pnr-label">Your PNR Number</div>
+    <div class="pnr-value">{{ booking.pnr }}</div> 
+    <div class="pnr-save-message">Save this number for tracking your booking</div>
+</div>
+
+    <div class="journey-details-content">
+        <div class="details-header">
+            <h2><i class="fas fa-bed"></i> Journey Details</h2>
+        </div>
+        
+        <div class="detail-row train-detail-row">
+            <div class="detail-item">
+                <span class="detail-label">Train Number</span>
+                <span class="detail-value">12301</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Train Name</span>
+                <span class="detail-value">Rajdhani Express</span>
+            </div>
+        </div>
+        
+        <div class="detail-row location-detail-row">
+            <div class="detail-item">
+                <span class="detail-label">From</span>
+                <span class="detail-value station">new delhi</span>
+                <span class="detail-subvalue time">06:00</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">To</span>
+                <span class="detail-value station">kashi</span>
+                <span class="detail-subvalue time">14:30</span>
+            </div>
+        </div>
+
+        <div class="detail-row date-class-row">
+            <div class="detail-item">
+                <span class="detail-label">Journey Date</span>
+                <span class="detail-value">23 Oct 2025</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Class</span>
+                <span class="detail-value">1A</span>
+            </div>
+        </div>
+        
+        </div>
+</div>
+<div class="details-card fare-details-card">
+    
+    <div class="details-header">
+        <h2><i class="fas fa-file-invoice-dollar"></i> Fare Details</h2>
+    </div>
+
+    <div class="fare-breakdown-grid">
+        <div class="fare-row">
+            <span class="fare-label">Base Fare</span>
+            <span class="fare-value">₹2850</span>
+        </div>
+        <div class="fare-row">
+            <span class="fare-label">GST (5%)</span>
+            <span class="fare-value">₹143</span>
+        </div>
+        
+        <div class="fare-row total-row">
+            <span class="fare-label total-label">Total Amount</span>
+            <span class="fare-value total-value">₹2993</span>
+        </div>
+    </div>
+    
+    <div class="fare-action-buttons">
+        <button class="fare-action-btn secondary-btn"><i class="fas fa-download"></i> Download Ticket</button>
+        <button class="fare-action-btn secondary-btn"><i class="fas fa-print"></i> Print Ticket</button>
+        
+        <button class="fare-action-btn primary-btn-blue"><a href="home.html">Home</a> </button>
+    </div>
+</div>
+        
+    </main>
+    
+</body>
+</html>

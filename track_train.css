@@ -1,0 +1,510 @@
+/* --- CRITICAL GLOBAL RESET AND VARIABLES --- */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+:root {
+    --irctc-top-blue: #0d2c56;     /* Darker Navy for the Helpline bar and main content */
+    --irctc-main-blue: #0b2241;    /* Main dark blue for the logo/nav bar */
+    --overall-bg: #1a1a1a;         /* Overall dark background */
+    --card-bg: #262626;            /* Card background (used for input/status/timeline) */
+    --text-light: #fff;
+    --text-muted: #a0a0a0;         /* Muted text for labels/info */
+    --action-orange: #ff6600;      /* Primary action color (Buttons) */
+    --color-success: #2ecc71;      /* Green for 'On Time' / 'Completed' */
+    --color-warning: #f1c40f;      /* Yellow for delays */
+}
+
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: var(--overall-bg);
+    color: var(--text-light);
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ======================== HEADER STYLES ======================== */
+
+.top-bar {
+    background-color: var(--irctc-top-blue);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 30px;
+    font-size: 14px;
+    width: 100%;
+    z-index: 110;
+}
+
+.top-bar-left span {
+    color: var(--text-light);
+    opacity: 0.9;
+}
+
+.top-bar-right a {
+    color: var(--text-light);
+    opacity: 0.8;
+    margin-left: 20px;
+}
+
+.main-nav {
+    background-color: var(--irctc-top-blue);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    width: 100%;
+    z-index: 100;
+}
+
+.nav-left, .logo {
+    display: flex;
+    align-items: center;
+    color: var(--text-light);
+}
+
+.logo i {
+    font-size: 32px;
+    margin-right: 10px;
+}
+
+.tagline {
+    font-size: 13px;
+    opacity: 0.7;
+    margin-left: 15px;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+}
+
+.nav-right a {
+    color: var(--text-light);
+    margin-left: 25px;
+    font-size: 15px;
+    opacity: 0.9;
+}
+
+.icon-link {
+    position: relative;
+    font-size: 18px;
+    margin-left: 15px !important;
+}
+
+.notification {
+    position: absolute;
+    top: -5px; right: -10px;
+    background-color: var(--action-orange);
+    color: #000;
+    font-size: 10px;
+    padding: 2px 5px;
+    border-radius: 50%;
+    line-height: 1;
+}
+
+/* ======================== MAIN CONTENT & CARDS ======================== */
+
+.track-main-content {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.main-title {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--text-light);
+    margin-bottom: 30px;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+/* --- PNR Input Card --- */
+
+.pnr-input-card label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.pnr-input-card .input-group {
+    display: flex;
+    gap: 10px;
+}
+
+.pnr-input-card input[type="text"] {
+    flex-grow: 1;
+    padding: 12px 15px;
+    background-color: #333;
+    border: 1px solid #555;
+    border-radius: 4px;
+    color: var(--text-light);
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.pnr-input-card input[type="text"]:focus {
+    border-color: var(--action-orange);
+}
+
+.track-button {
+    background-color: var(--action-orange);
+    color: var(--text-light);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.track-button:hover {
+    background-color: #e65c00;
+}
+
+/* --- Train Status Card --- */
+.train-status-card {
+    border: 1px solid #333; /* Default border */
+}
+
+.status-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #0b2241; /* Dark blue stripe */
+    padding: 10px 15px;
+    margin: -25px -25px 15px -25px; /* Pull background to card edges */
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+.train-name {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.status-badge {
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--text-light);
+}
+
+.status-badge.running-on-time {
+    background-color: var(--color-success);
+}
+.status-badge.delayed {
+    background-color: var(--color-warning);
+    color: #000;
+}
+
+.pnr-info {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.status-details {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 20px;
+}
+
+.detail-item {
+    text-align: center;
+    flex: 1;
+}
+
+.detail-item i {
+    font-size: 20px;
+    color: var(--action-orange);
+    margin-bottom: 5px;
+}
+
+.detail-item .label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.detail-item .value {
+    display: block;
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 3px;
+}
+
+.detail-item .value.on-time {
+    color: var(--color-success);
+}
+
+.separator {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin: 0 10px;
+    opacity: 0.5;
+}
+
+.live-map-button {
+    width: 100%;
+    padding: 10px;
+    background-color: var(--irctc-top-blue);
+    color: var(--text-light);
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.live-map-button:hover {
+    background-color: #1a4175;
+}
+
+
+/* ======================== JOURNEY TIMELINE STYLES ======================== */
+
+.timeline-container {
+    padding: 20px 0;
+    position: relative;
+    max-width: 700px;
+    margin: 0 auto 25px; /* Centered with bottom margin */
+}
+
+.timeline-title {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 25px;
+    padding-left: 65px; /* Aligns title with the timeline items */
+    color: var(--text-light);
+}
+
+/* Vertical Line */
+.timeline-container::before {
+    content: '';
+    position: absolute;
+    top: 60px; 
+    left: 35px; 
+    height: calc(100% - 70px); 
+    width: 2px;
+    background-color: #333; 
+    z-index: 0;
+}
+
+.timeline-item {
+    display: flex;
+    margin-bottom: 20px;
+    position: relative;
+    padding-left: 65px; 
+}
+
+/* Timeline Dot */
+.timeline-dot {
+    position: absolute;
+    left: 25px;
+    top: 15px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: #555; 
+    border: 3px solid var(--overall-bg); 
+    z-index: 1;
+    transition: all 0.3s;
+}
+
+/* --- Completed Stop Styles --- */
+.timeline-item.completed .timeline-dot {
+    background-color: var(--color-success); 
+    border-color: var(--color-success);
+    /* For Font Awesome Checkmark */
+    content: "\f00c"; 
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    font-size: 10px;
+    color: #1a1a1a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- Current Stop Styles (Highlighted) --- */
+.timeline-item.current .timeline-dot {
+    background-color: var(--irctc-main-blue); 
+    border: 5px solid var(--action-orange); 
+    width: 24px;
+    height: 24px;
+    left: 23px;
+    top: 13px;
+}
+
+.timeline-content {
+    flex-grow: 1;
+    padding: 15px 20px;
+    border: 1px solid #333;
+}
+
+.timeline-item.current .timeline-content {
+    border: 1px solid var(--irctc-main-blue); 
+    box-shadow: 0 0 10px rgba(13, 44, 86, 0.5);
+    position: relative;
+    background-color: #313131; 
+}
+
+.timeline-content h3 {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 0 0 5px 0;
+}
+
+.timeline-content p {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.current-indicator {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    padding: 4px 8px;
+    background-color: var(--irctc-main-blue);
+    color: var(--text-light);
+    font-size: 12px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+/* ======================== VISIBILITY TOGGLE (FOR JS) ======================== */
+/* The class used to hide content before PNR is searched */
+.hidden-content {
+    display: none !important;
+}
+
+/* ======================== ACTION BUTTONS (Floating) ======================== */
+
+.action-buttons {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.chat-button, .scroll-top-button {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--action-orange);
+    color: var(--text-light);
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    transition: background-color 0.2s;
+}
+
+.chat-button:hover, .scroll-top-button:hover {
+    background-color: #e65c00;
+}
+
+/* ======================== MEDIA QUERIES (Responsiveness) ======================== */
+
+@media (max-width: 768px) {
+    .main-nav {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .nav-right {
+        margin-top: 10px;
+        flex-wrap: wrap;
+    }
+    .nav-right a {
+        margin-left: 0;
+        margin-right: 15px;
+        margin-bottom: 5px;
+    }
+    
+    .status-details {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .separator {
+        display: none;
+    }
+    .detail-item {
+        width: 100%;
+    }
+
+    /* Timeline Adjustments for mobile */
+    .timeline-container {
+        padding: 20px 10px;
+    }
+    .timeline-container::before {
+        left: 20px;
+    }
+    .timeline-item {
+        padding-left: 50px;
+    }
+    .timeline-dot {
+        left: 10px;
+    }
+    .timeline-item.current .timeline-dot {
+        left: 8px;
+    }
+    .timeline-title {
+        padding-left: 5px;
+        text-align: left;
+    }
+    .current-indicator {
+        position: static; 
+        display: inline-block;
+        margin-top: 5px;
+    }
+}
+
+@media (max-width: 480px) {
+    .top-bar {
+        padding: 8px 15px;
+    }
+    .top-bar-right {
+        /* Hide language/login on very small screens if necessary */
+        font-size: 12px;
+    }
+    .track-main-content {
+        padding: 0 10px;
+    }
+    .pnr-input-card .input-group {
+        flex-direction: column;
+    }
+    .track-button {
+        width: 100%;
+    }
+}

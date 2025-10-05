@@ -1,0 +1,292 @@
+/* Basic Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #1a1a1a; /* Dark background */
+    color: #fff;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* --- Navigation Bar Styles --- */
+.top-bar {
+    background-color: #0b2241; display: flex; justify-content: space-between;
+    align-items: center; padding: 8px 30px; font-size: 14px;
+}
+.top-bar a { margin-left: 20px; color: #fff; opacity: 0.8; }
+.main-nav {
+    background-color: #0d2c56; display: flex; justify-content: space-between;
+    align-items: center; padding: 15px 30px;
+}
+.nav-left, .logo { display: flex; align-items: center; }
+.logo i { font-size: 32px; margin-right: 5px; }
+.tagline { font-size: 13px; opacity: 0.7; margin-left: 15px;}
+.nav-right a { color: #fff; margin-left: 25px; font-size: 15px; opacity: 0.9; }
+
+/* --- Main Content Layout --- */
+.booking-main-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Ensures the cards are centered */
+    padding: 40px 20px 80px;
+}
+
+/* --- Progress Bar Styling (All complete) --- */
+.progress-bar-container {
+    display: flex; align-items: center; justify-content: center;
+    width: 80%; max-width: 900px; margin-bottom: 50px;
+}
+.step { display: flex; flex-direction: column; align-items: center; position: relative; color: #fff; }
+.step-number {
+    width: 30px; height: 30px; border-radius: 50%; background-color: #0f8021; /* Green for complete */
+    display: flex; justify-content: center; align-items: center; font-size: 14px;
+}
+.line { flex-grow: 1; height: 2px; background-color: #0f8021; margin: 0 -15px; z-index: 1; }
+/* All steps and lines are green to indicate completion */
+
+/* --- 1. Confirmation Message Box Styling --- */
+.confirmation-box {
+    background-color: #15381a; /* Dark green background */
+    border: 1px solid #0f8021; /* Green border */
+    border-radius: 8px;
+    width: 90%;
+    max-width: 800px;
+    padding: 30px;
+    text-align: center;
+    margin-bottom: 30px; /* Crucial for spacing below the success box */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.confirmation-icon {
+    color: #0f8021; 
+    font-size: 60px;
+    margin-bottom: 10px;
+}
+
+.confirmation-box h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.confirmation-box p {
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+:root {
+    --color-dark-primary: #0d2c56; /* Dark Blue Header/PNR box */
+    --color-card-bg: #262626; /* Dark Grey Card Background */
+    --color-text-light: #fff;
+    --color-text-medium: #aaa;
+    --color-border: #333; /* Divider line color */
+}
+
+/* --- Main Card Container for Details --- */
+.final-details-card {
+    background-color: var(--color-card-bg);
+    border-radius: 8px;
+    width: 90%;
+    max-width: 600px;
+    margin: 20px auto;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+    color: var(--color-text-light);
+}
+
+/* --- PNR Number Box (Blue Section) --- */
+.pnr-box-container {
+    background-color: var(--color-dark-primary);
+    text-align: center;
+    padding: 20px 0;
+    margin-bottom: 20px;
+}
+.pnr-label {
+    font-size: 14px;
+    opacity: 0.8;
+}
+.pnr-value {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 5px 0;
+}
+.pnr-save-message {
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+/* --- Journey Details Section --- */
+.journey-details-content {
+    padding: 0 30px 20px;
+}
+
+.details-header {
+    margin-bottom: 20px;
+    padding-bottom: 5px;
+}
+.details-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+}
+.details-header h2 i {
+    margin-right: 10px;
+    color: var(--color-text-medium);
+}
+
+/* Detail Rows (Train, Location, Date/Class) */
+.detail-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--color-border);
+}
+/* Remove border from the last row */
+.detail-row:last-of-type {
+    border-bottom: none;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-label {
+    font-size: 12px;
+    color: var(--color-text-medium);
+    margin-bottom: 5px;
+}
+.detail-item .detail-label::before {
+    /* Optional: Add a subtle icon or circle before the label, though not shown in the image */
+    content: ''; 
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--color-text-medium);
+    margin-right: 8px;
+}
+
+.detail-value {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+.detail-subvalue.time {
+    font-size: 14px;
+    color: var(--color-text-medium);
+    margin-top: 2px;
+}
+
+/* Specific adjustment for the location row to align elements vertically */
+.location-detail-row .detail-item {
+    justify-content: space-between;
+}
+:root {
+    --color-dark-primary: #0d2c56; /* Dark Blue */
+    --color-card-bg: #262626; /* Dark Grey Card Background */
+    --color-text-light: #fff;
+    --color-text-medium: #aaa;
+    --color-border: #333; /* Divider line color */
+}
+
+/* Reusing .details-card styling from previous steps if available */
+.details-card {
+    background-color: var(--color-card-bg);
+    border-radius: 8px;
+    width: 90%;
+    max-width: 600px;
+    margin: 20px auto;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+    color: var(--color-text-light);
+}
+.details-header {
+    /* Styles for the header bar, potentially dark blue, or just a separator */
+    padding: 20px 30px 10px;
+    border-bottom: 1px solid var(--color-border);
+}
+.details-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+}
+.details-header h2 i {
+    margin-right: 10px;
+    color: var(--color-text-medium);
+}
+
+
+/* --- Fare Breakdown Grid --- */
+.fare-breakdown-grid {
+    padding: 0 30px;
+}
+.fare-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--color-border); /* Dashed line for intermediate rows */
+    font-size: 16px;
+}
+
+/* Styling for the Total Amount row */
+.fare-row.total-row {
+    margin-top: 15px;
+    padding: 15px 0;
+    border-top: 2px solid var(--color-border); /* Solid top border */
+    border-bottom: none; /* No bottom border */
+    font-size: 18px;
+    font-weight: 700;
+}
+.total-label {
+    color: var(--color-text-medium);
+}
+.total-value {
+    color: var(--color-text-light);
+}
+
+/* --- Action Buttons (Bottom of the Card) --- */
+.fare-action-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 20px 30px 30px; /* Padding for the bottom of the card */
+}
+
+.fare-action-btn {
+    flex-grow: 1; /* Makes all buttons take equal width */
+    padding: 12px 10px; 
+    font-size: 14px; 
+    font-weight: 600;
+    border-radius: 4px; 
+    cursor: pointer; 
+    transition: background-color 0.2s; 
+    border: 1px solid transparent; 
+}
+.fare-action-btn i {
+    margin-right: 5px;
+}
+
+/* Secondary (Download/Print) Button Styles */
+.fare-action-btn.secondary-btn { 
+    background-color: #333; /* Darker than card background */
+    color: var(--color-text-light); 
+    border-color: #444; 
+}
+.fare-action-btn.secondary-btn:hover { 
+    background-color: #444; 
+}
+
+/* Primary (View in Profile) Button Styles - Matches the blue in the header/PNR box */
+.fare-action-btn.primary-btn-blue { 
+    background-color: var(--color-dark-primary); 
+    color: var(--color-text-light); 
+    border-color: var(--color-dark-primary);
+}
+.fare-action-btn.primary-btn-blue:hover { 
+    background-color: #0b2241; 
+}

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRCTC Train Booking</title>
+    <link rel="stylesheet" href="booking.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="booking-page-body">
+
+    <header class="top-bar">
+        <div class="top-bar-left">
+            <span>Helpline: 139 | 1800-111-139</span>
+        </div>
+        <div class="top-bar-right">
+            <a href="#"><i class="fas fa-globe"></i> हिंदी</a>
+            <a href="#">Login</a>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="nav-left">
+            <div class="logo">
+                <i class="fas fa-train"></i>
+                 <a href="home.html"><span>IRCTC</span></a>
+            </div>
+            <span class="tagline">Indian Railway Catering and Tourism Corporation</span>
+        </div>
+        <div class="nav-right">
+            <a href="#">About</a>
+            <a href="#">Business Details</a>
+            <a href="#">Tender</a>
+            <a href="#">Corporate</a>
+            <a href="#">Coordination</a>
+            <a href="#">Contact Us</a>
+            <a href="#" class="icon-link"><i class="far fa-bell"></i><span class="notification">2</span></a>
+            <a href="#" class="icon-link"><i class="far fa-user-circle"></i></a>
+        </div>
+    </nav>
+
+    <main class="booking-main-content">
+        
+        <div class="progress-bar-container">
+            <div class="step active">
+                <span class="step-number">1</span>
+                <span class="step-name">Search</span>
+            </div>
+            <div class="line active"></div>
+            <div class="step">
+                <span class="step-number">2</span>
+                <span class="step-name">Date</span>
+            </div>
+            <div class="line"></div>
+            <div class="step">
+                <span class="step-number">3</span>
+                <span class="step-name">Train</span>
+            </div>
+            <div class="line"></div>
+            <div class="step">
+                <span class="step-number">4</span>
+                <span class="step-name">Details</span>
+            </div>
+            <div class="line"></div>
+            <div class="step">
+                <span class="step-number">5</span>
+                <span class="step-name">Confirm</span>
+            </div>
+        </div>
+
+        <div class="search-form-card">
+            <h2>Search Trains</h2>
+
+            <form>
+                <div class="form-row station-inputs">
+                    
+                    <div class="input-group station-input-group" id="fromGroup">
+                        <label for="from-station">From Station</label>
+                        <input type="text" id="from-station" placeholder="Enter source station" autocomplete="off">
+                        
+                        <div class="autocomplete-dropdown" data-target-input="from-station">
+                            <div class="dropdown-item" data-value="New Delhi (NDLS)">New Delhi, **Delhi** (NDLS)</div>
+                            <div class="dropdown-item" data-value="Old Delhi (DLI)">Old Delhi, **Delhi** (DLI)</div>
+                            <div class="dropdown-item" data-value="Hazrat Nizamuddin (NZM)">Hazrat Nizamuddin, **Delhi** (NZM)</div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="swap-button" id="swap-stations-btn"><i class="fas fa-exchange-alt"></i></button>
+
+                    <div class="input-group station-input-group" id="toGroup">
+                        <label for="to-station">To Station</label>
+                        <input type="text" id="to-station" placeholder="Enter destination station" autocomplete="off">
+                        
+                        <div class="autocomplete-dropdown" data-target-input="to-station">
+                            <div class="dropdown-item" data-value="Varanasi Junction (BSB)">Varanasi Jct, **Uttar Pradesh** (BSB)</div>
+                            <div class="dropdown-item" data-value="Prayagraj Junction (PRYJ)">Prayagraj Jct, **Uttar Pradesh** (PRYJ)</div>
+                            <div class="dropdown-item" data-value="Lucknow Charbagh (LKO)">Lucknow Charbagh, **Uttar Pradesh** (LKO)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group select-group">
+                        <label>Category</label>
+                        <select>
+                            <option>Select category</option>
+                            <option>General</option>
+                            <option>Tatkal</option>
+                            <option>Ladies</option>
+                            <option>Premium Tatkal</option>
+                            <option>Senior citizen</option>
+                        </select>
+                        <i class="fas fa-chevron-down select-icon"></i>
+                    </div>
+                    
+                    <div class="input-group select-group">
+                        <label>Class</label>
+                        <select>
+                            <option>Select class</option>
+                            <option>Sleeper (SL)</option>
+                            <option>1 AC</option>
+                            <option>2AC </option>
+                            <option>3AC </option>
+                            <option>sleeper</option>
+                        </select>
+                        <i class="fas fa-chevron-down select-icon"></i>
+                    </div>
+                </div>
+
+                <button type="submit" class="next-button">
+                    <a href="calendar.html">Next: Select Date &rarr;</a>
+                </button>
+            </form>
+        </div>
+
+    </main>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Element References
+            // THESE REFERENCES ARE CRITICAL FOR THE SWAP FUNCTION TO WORK
+            const fromInput = document.getElementById('from-station');
+            const toInput = document.getElementById('to-station');
+            const swapButton = document.getElementById('swap-stations-btn');
+            const dropdownItems = document.querySelectorAll('.dropdown-item');
+            const stationInputs = document.querySelectorAll('.station-input-group input[type="text"]');
+
+            // --- 2. STATION SWAP LOGIC ---
+            const swapStations = () => {
+                // Exchange the current values of the two input fields
+                const tempValue = fromInput.value;
+                fromInput.value = toInput.value;
+                toInput.value = tempValue;
+            };
+
+            // Attach the swap function to the button click event
+            if (swapButton) {
+                swapButton.addEventListener('click', swapStations);
+            }
+
+
+            // --- 3. AUTOFILL AND DROPDOWN VISIBILITY LOGIC ---
+
+            // Autofill logic: When a dropdown item is clicked, fill the target input.
+            dropdownItems.forEach(item => {
+                item.addEventListener('click', function(event) {
+                    event.stopPropagation();
+                    
+                    const dropdown = this.closest('.autocomplete-dropdown');
+                    const targetInputId = dropdown.getAttribute('data-target-input');
+                    const targetInput = document.getElementById(targetInputId);
+                    
+                    if (targetInput) {
+                        // Fill the input field with the station's full name/code
+                        targetInput.value = this.getAttribute('data-value');
+                        
+                        // Hide the dropdown instantly after selection
+                        const parentGroup = targetInput.closest('.station-input-group');
+                        parentGroup.classList.remove('active-focus'); 
+                        
+                        targetInput.blur(); 
+                    }
+                });
+            });
+
+            // Handle input focus/blur AND hover for visibility control (by toggling 'active-focus' class)
+            stationInputs.forEach(input => {
+                const parentGroup = input.closest('.station-input-group');
+                
+                // A. Focus: Show dropdown when the user starts typing/tabs in
+                input.addEventListener('focus', () => {
+                    parentGroup.classList.add('active-focus');
+                });
+                
+                // B. Blur: Hide dropdown when the input loses focus (with a small timeout)
+                input.addEventListener('blur', () => {
+                    setTimeout(() => {
+                        parentGroup.classList.remove('active-focus');
+                    }, 150); 
+                });
+                
+                // C. Hover: Show dropdown when the user hovers over the input group
+                parentGroup.addEventListener('mouseenter', () => {
+                     parentGroup.classList.add('active-focus');
+                });
+                 
+                // D. Mouse Leave: Hide dropdown when the mouse leaves the input group
+                parentGroup.addEventListener('mouseleave', () => {
+                    if (document.activeElement !== input) {
+                        setTimeout(() => {
+                            parentGroup.classList.remove('active-focus');
+                        }, 50);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRCTC - Notification Preferences</title>
+    
+    <link rel="stylesheet" href="notification.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        body {
+            background-color: #1a1a1a; /* Main Dark Background Color (from CSS variable) */
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        .top-bar { background-color: #0b1a2c; }
+        .main-nav { background-color: #0d2c56; }
+        /* Add other base header/nav styles here if not in style.css */
+    </style>
+</head>
+<body>
+
+     <header class="fixed-booking-header">
+        <div class="header-top-content">
+            <div class="top-left">
+            <span>Helpline: 139 | 1800-111-139</span>
+        </div>
+        <div class="top-right">
+            <a href="#"><i class="fas fa-globe"></i> हिंदी</a>
+            <a href="#">Login</a>
+        </div>
+    </header>
+    <nav class="main-nav">
+        <div class="nav-left">
+             <a href="home.html"><div class="logo"><i class="fas fa-train"></i> <span>IRCTC</span></div></a>
+            <span class="tagline">Indian Railway Catering and Tourism Corporation</span>
+        </div>
+        <div class="nav-center">
+            <a href="#">About</a>
+            <a href="#">Business Details</a>
+            <a href="#">Tender</a>
+            <a href="#">Corporate</a>
+            <a href="#">Coordination</a>
+            <a href="#">Contact Us</a>
+        </div>
+        <div class="nav-right">
+            <button class="nav-icon-button"><i class="fas fa-bell"></i><span class="notification-badge">2</span></button>
+            <button class="nav-icon-button"><i class="fas fa-user-circle"></i></button>
+        </div>
+    </nav>
+    <main class="profile-main-content">
+        
+        <h1 class="page-title">My Profile</h1>
+
+        <nav class="profile-tabs">
+            <a href="myprofile.html" class="tab-item"><i class="fas fa-user"></i> Personal</a>
+            <a href="notifications.html" class="tab-item active"><i class="fas fa-bell"></i> Notifications</a>
+            <a href="security.html" class="tab-item"><i class="fas fa-lock"></i> Security</a>
+            <a href="payment.html" class="tab-item"><i class="fas fa-credit-card"></i> Payment</a>
+        </nav>
+
+        <div class="profile-card notification-preferences-card">
+            
+            <div class="card-header-title">
+                <h2>Notification Preferences</h2>
+            </div>
+
+            <div class="card-body">
+                
+                <h3 class="section-title">Journey Reminders</h3>
+                <p class="section-subtitle">Choose when you want to receive reminders about your upcoming journeys</p>
+                
+                <div class="preference-list">
+                    <div class="preference-item">
+                        <div class="item-text">
+                            <label for="reminder-1day">1 Day Before</label>
+                            <span class="subtext">Default reminder setting</span>
+                        </div>
+                        <input type="checkbox" id="reminder-1day" checked>
+                    </div>
+                    
+                    <div class="preference-item">
+                        <div class="item-text">
+                            <label for="reminder-2days">2 Days Before</label>
+                            <span class="subtext">Get notified earlier</span>
+                        </div>
+                        <input type="checkbox" id="reminder-2days">
+                    </div>
+                    
+                    <div class="preference-item">
+                        <div class="item-text">
+                            <label for="reminder-3days">3 Days Before</label>
+                            <span class="subtext">Plan ahead</span>
+                        </div>
+                        <input type="checkbox" id="reminder-3days">
+                    </div>
+                    
+                    <div class="preference-item">
+                        <div class="item-text">
+                            <label for="reminder-1week">1 Week Before</label>
+                            <span class="subtext">Maximum advance notice</span>
+                        </div>
+                        <input type="checkbox" id="reminder-1week">
+                    </div>
+                </div>
+
+                <hr class="section-divider">
+                
+                <h3 class="section-title">Notification Channels</h3>
+                
+                <div class="preference-list">
+                    <div class="preference-item">
+                        <div class="item-text">
+                            <label for="channel-email">Email Notifications</label>
+                            <span class="subtext">Receive updates via email</span>
+                        </div>
+                        <input type="checkbox" id="channel-email" checked>
+                    </div>
+                    
+                    <div class="preference-item">
+                        <div class="item-text">
+                            <label for="channel-sms">SMS Notifications</label>
+                            <span class="subtext">Get quick messages</span>
+                        </div>
+                        <input type="checkbox" id="channel-sms" checked>
+                    </div>
+                    
+                    <div class="preference-item">
+                        <div class="item-text">
+                            <label for="channel-push">Push Notifications</label>
+                            <span class="subtext">Browser notifications</span>
+                        </div>
+                        <input type="checkbox" id="channel-push" checked>
+                    </div>
+                </div>
+                
+                <div class="save-button-row">
+                    <button type="submit" class="cta-button save-preferences-btn">
+                        <i class="fas fa-save"></i> Save Preferences
+                    </button>
+                </div>
+                
+            </div>
+        </div>
+
+    </main>
+    
+</body>
+</html>

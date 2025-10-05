@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRCTC - Select Journey Date</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="calendar.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="top-bar-left">
+            <span>Helpline: 139 | 1800-111-139</span>
+        </div>
+        <div class="top-bar-right">
+            <a href="#"><i class="fas fa-globe"></i> हिंदी</a>
+            <a href="#"><i class="fas fa-user-circle"></i> Login</a>
+        </div>
+    </div>
+    <nav class="main-nav">
+        <div class="nav-left">
+            <div class="logo">
+                <a href="home.html"> <i class="fas fa-train"></i> IRCTC</a>
+            </div>
+            <span class="tagline">Indian Railway Catering and Tourism Corporation</span>
+        </div>
+        <div class="nav-right">
+            <a href="#">About</a>
+            <a href="#">Business Details</a>
+            <a href="#">Tender</a>
+            <a href="#">Corporate</a>
+            <a href="#">Coordination</a>
+            <a href="#">Contact Us</a>
+            <a href="#" class="icon-link">
+                <i class="fas fa-bell"></i>
+                <span class="notification">2</span>
+            </a>
+            <a href="#" class="icon-link"><i class="fas fa-user-circle"></i></a>
+        </div>
+    </nav>
+    <main class="booking-main-content">
+        
+        <div class="progress-bar-container">
+            <div class="step complete">
+                <span class="step-number">1</span>
+                <span class="step-name">Search</span>
+            </div>
+            <div class="line active"></div>
+            <div class="step active">
+                <span class="step-number">2</span>
+                <span class="step-name">Date</span>
+            </div>
+            <div class="line"></div>
+            <div class="step">
+                <span class="step-number">3</span>
+                <span class="step-name">Train</span>
+            </div>
+            <div class="line"></div>
+            <div class="step">
+                <span class="step-number">4</span>
+                <span class="step-name">Details</span>
+            </div>
+            <div class="line"></div>
+            <div class="step">
+                <span class="step-number">5</span>
+                <span class="step-name">Confirm</span>
+            </div>
+        </div>
+
+        <div class="fare-selector">
+            <label for="max-fare">Select Max Fare:</label>
+            <input type="range" id="max-fare" min="500" max="5000" value="2000">
+            <span class="fare-value" id="fare-display">₹2,000 Max</span> 
+        </div>
+
+        <div class="calendar-card">
+            <div class="calendar-header-bar">
+                <h2>Select Journey Date</h2>
+                <div class="journey-details">
+                    <span>New Delhi &bull; Kashi | 3A</span>
+                </div>
+            </div>
+
+            <div class="calendar-nav">
+                <button class="nav-arrow"><i class="fas fa-chevron-left"></i></button>
+                <div class="month-display">October 2025</div>
+                <button class="nav-arrow"><i class="fas fa-chevron-right"></i></button>
+            </div>
+
+            <div class="availability-legend">
+                <span class="legend-item"><span class="color-box high"></span> High Availability</span>
+                <span class="legend-item"><span class="color-box medium"></span> Medium</span>
+                <span class="legend-item"><span class="color-box low"></span> Low</span>
+            </div>
+
+            <div class="calendar-grid" id="calendar-grid">
+                <div class="day-name">Sun</div>
+                <div class="day-name">Mon</div>
+                <div class="day-name">Tue</div>
+                <div class="day-name">Wed</div>
+                <div class="day-name">Thu</div>
+                <div class="day-name">Fri</div>
+                <div class="day-name">Sat</div>
+
+                <div class="day-cell empty"></div>
+                <div class="day-cell empty"></div>
+                <div class="day-cell empty"></div>
+
+                <div class="day-cell" data-date="1">1</div>
+                <div class="day-cell" data-date="2">2</div>
+                <div class="day-cell" data-date="3">3</div>
+                <div class="day-cell active" data-date="4">4</div>
+
+                <div class="day-cell" data-date="5">5</div>
+                <div class="day-cell" data-date="6">6</div>
+                <div class="day-cell" data-date="7">7</div>
+                <div class="day-cell" data-date="8">8</div>
+                <div class="day-cell" data-date="9">9</div>
+                <div class="day-cell" data-date="10">10</div>
+                <div class="day-cell" data-date="11">11</div>
+                
+                <div class="day-cell" data-date="12">12</div>
+                <div class="day-cell" data-date="13">13</div>
+                <div class="day-cell" data-date="14">14</div>
+                <div class="day-cell" data-date="15">15</div>
+                <div class="day-cell" data-date="16">16</div>
+                <div class="day-cell" data-date="17">17</div>
+                <div class="day-cell" data-date="18">18</div>
+
+                <div class="day-cell" data-date="19">19</div>
+                <div class="day-cell" data-date="20">20</div>
+                <div class="day-cell" data-date="21">21</div>
+                <div class="day-cell" data-date="22">22</div>
+                <div class="day-cell" data-date="23">23</div>
+                <div class="day-cell" data-date="24">24</div>
+                <div class="day-cell" data-date="25">25</div>
+
+                <div class="day-cell" data-date="26">26</div>
+                <div class="day-cell" data-date="27">27</div>
+                <div class="day-cell" data-date="28">28</div>
+                <div class="day-cell" data-date="29">29</div>
+                <div class="day-cell" data-date="30">30</div>
+                <div class="day-cell" data-date="31">31</div>
+            </div>
+
+            <div class="calendar-footer-nav">
+                <a href="booking_form.html"><button class="back-button"><i class="fas fa-arrow-left"></i> Back</button></a>
+                <button class="next-button-bottom">
+                    <a href='passenger-details.html'>Next: Select Train &rarr;</a>
+                </button>
+            </div>
+            
+        </div>
+    </main>
+    
+    <script>
+        // 1. Get references to the HTML elements
+        const rangeInput = document.getElementById('max-fare');
+        const fareValueDisplay = document.getElementById('fare-display');
+        const calendarGrid = document.getElementById('calendar-grid');
+        // Select only the day cells that are not empty
+        const dayCells = calendarGrid.querySelectorAll('.day-cell:not(.empty)');
+        
+        // Define the possible availability classes
+        const availabilityClasses = ['high', 'medium', 'low'];
+        
+        // 2. Define the formatter for Indian Rupees (FIXED)
+        const indianFormatter = new Intl.NumberFormat('en-IN', {
+            style: 'currency',
+            currency: 'INR',
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 0
+        });
+
+        // 3. Function to randomize the availability colors
+        function randomizeAvailability() {
+            dayCells.forEach(cell => {
+                // Remove any existing availability classes
+                cell.classList.remove('high', 'medium', 'low');
+
+                // Randomly select a new class
+                const randomIndex = Math.floor(Math.random() * availabilityClasses.length);
+                const randomClass = availabilityClasses[randomIndex];
+
+                // Apply the new class
+                cell.classList.add(randomClass);
+            });
+        }
+
+        // 4. Define the function to update the display AND randomize colors
+        function updateFareAndColors(value) {
+            // Update Fare Display
+            const formattedFare = indianFormatter.format(value);
+            fareValueDisplay.textContent = formattedFare.replace('INR', '₹') + ' Max'; // Use replace to ensure consistent ₹ symbol
+
+            // Randomize Colors based on slider movement
+            randomizeAvailability();
+            
+            // Update the slider thumb color and track fill (based on high availability color)
+            const percentage = ((value - rangeInput.min) / (rangeInput.max - rangeInput.min)) * 100;
+            rangeInput.style.background = `linear-gradient(to right, #4CAF50 0%, #4CAF50 ${percentage}%, #333 ${percentage}%, #333 100%)`;
+        }
+
+        // 5. Attach the event listener to the range input
+        rangeInput.addEventListener('input', (event) => {
+            const value = parseInt(event.target.value);
+            updateFareAndColors(value);
+        });
+
+        // 6. Initial call to set the display and initial colors on page load
+        // This makes sure the calendar cells start with colors.
+        updateFareAndColors(parseInt(rangeInput.value));
+        
+        // Optional: Add a simple click handler for calendar cells
+        dayCells.forEach(cell => {
+            cell.addEventListener('click', () => {
+                // Remove active class from all cells
+                dayCells.forEach(c => c.classList.remove('active'));
+                // Add active class to the clicked cell
+                cell.classList.add('active');
+            });
+        });
+
+    </script>
+</body>
+</html>

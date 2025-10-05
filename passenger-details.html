@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRCTC Passenger Details</title>
+    <link rel="stylesheet" href="passenger-details.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="booking-page-body">
+
+    <header class="top-bar">
+        <div class="top-bar-left">
+            <span>Helpline: 139 | 1800-111-139</span>
+        </div>
+        <div class="top-bar-right">
+            <a href="#"><i class="fas fa-globe"></i> हिंदी</a>
+            <a href="#">Login</a>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="nav-left">
+            <div class="logo">
+                <i class="fas fa-train"></i>
+                 <a href="home.html"><span>IRCTC</span></a>
+            </div>
+            <span class="tagline">Indian Railway Catering and Tourism Corporation</span>
+        </div>
+        <div class="nav-right">
+            <a href="#">About</a>
+            <a href="#">Business Details</a>
+            <a href="#">Tender</a>
+            <a href="#">Corporate</a>
+            <a href="#">Coordination</a>
+            <a href="#">Contact Us</a>
+            <a href="#" class="icon-link"><i class="far fa-bell"></i><span class="notification">2</span></a>
+            <a href="#" class="icon-link"><i class="far fa-user-circle"></i></a>
+        </div>
+    </nav>
+
+    <main class="booking-main-content">
+        
+        <div class="progress-bar-container">
+            <div class="step complete">
+                <span class="step-number">1</span>
+                <span class="step-name">Search</span>
+            </div>
+            <div class="line active"></div>
+            <div class="step complete">
+                <span class="step-number">2</span>
+                <span class="step-name">Date</span>
+            </div>
+            <div class="line active"></div>
+            <div class="step complete">
+                <span class="step-number">3</span>
+                <span class="step-name">Train</span>
+            </div>
+            <div class="line active"></div>
+            <div class="step active">
+                <span class="step-number">4</span>
+                <span class="step-name">Details</span>
+            </div>
+            <div class="line"></div>
+            <div class="step">
+                <span class="step-number">5</span>
+                <span class="step-name">Confirm</span>
+            </div>
+        </div>
+
+        <div class="details-form-card">
+            
+            <div class="details-header-bar">
+                <h2>Passenger Details</h2>
+                <div class="train-details-info">
+                    <span>Train 12301 - Rajdhani Express</span>
+                </div>
+            </div>
+
+            <form class="passenger-form">
+                
+                <div class="passenger-block">
+                    <h3>Passenger 1</h3>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="p1-name">Full Name</label>
+                            <input type="text" id="p1-name" placeholder="Enter full name">
+                        </div>
+                        <div class="input-group">
+                            <label for="p1-age">Age</label>
+                            <input type="number" id="p1-age" placeholder="Age" min="1" max="100">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group select-group">
+                            <label for="p1-gender">Gender</label>
+                            <select id="p1-gender">
+                                <option>Select gender</option>
+                                <option>Male</option>
+                                <option>Female</option>
+                                <option>Other</option>
+                            </select>
+                             <i class="fas fa-chevron-down select-icon"></i>
+                        </div>
+                        <div class="input-group">
+                            <label for="p1-aadhaar">Aadhaar Number</label>
+                            <input type="text" id="p1-aadhaar" placeholder="XXXX XXXX XXXX" maxlength="12">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group select-group">
+                            <label for="p1-berth">Berth Preference</label>
+                            <select id="p1-berth">
+                                <option>Select berth preference</option>
+                                <option>Lower</option>
+                                <option>Middle</option>
+                                <option>Upper</option>
+                                <option>Side Lower</option>
+                                <option>Side Upper</option>
+                            </select>
+                            <i class="fas fa-chevron-down select-icon"></i>
+                        </div>
+                        <div class="input-group">
+                            </div>
+                    </div>
+                </div>
+                
+                <button type="button" class="add-another-passenger-btn">
+                    + Add Another Passenger
+                </button>
+
+                <div class="contact-details-block">
+                    <h3>Contact Details</h3>
+                    
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="mobile">Mobile Number</label>
+                            <input type="tel" id="mobile" placeholder="10-digit mobile number" maxlength="10">
+                        </div>
+                        <div class="input-group">
+                            </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="email">Email ID</label>
+                            <input type="email" id="email" placeholder="your@email.com">
+                        </div>
+                        <div class="input-group">
+                            <label for="confirm-email">Verify Email ID</label>
+                            <input type="email" id="confirm-email" placeholder="Confirm email">
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="final-actions">
+                    <button type="button" class="back-button">
+                        <a href=""
+                        &larr; Back
+                    </button>
+                    <button type="submit" class="book-ticket-button">
+                        <a href='confirmation.html'>Book Ticket &rarr;</a> 
+                    </button>
+                </div>
+
+            </form>
+        </div>
+
+    </main>
+    
+</body>
+</html>

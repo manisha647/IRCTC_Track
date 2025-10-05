@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRCTC-Style Homepage</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        :root {
+            /* Define a color for the chat button, based on your previous orange/accent color */
+            --color-accent: #ff7f27; /* Orange for the chat button */
+            --color-primary: #007bff; /* Blue for consistency */
+            --color-dark-blue: #0a203f;
+            --color-light-grey: #f4f4f4;
+            --color-text-dark: #333;
+            --color-secondary: #009688; /* Teal/Green for the send button */
+        }
+        
+        /* The main container for positioning the widget and buttons */
+        .floating-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9999; /* Ensure it stays on top */
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        /* Style for the floating chat button (The orange circle) */
+        .floating-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            text-decoration: none;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: transform 0.3s, opacity 0.3s;
+            margin-top: 10px; /* Space between the chat and top buttons */
+        }
+        
+        .chat-btn {
+            background-color: var(--color-accent); /* Orange color */
+        }
+        
+        .top-btn {
+            background-color: var(--color-secondary); /* Teal for consistency */
+        }
+
+        .floating-btn:hover {
+            transform: scale(1.05);
+            opacity: 0.9;
+        }
+        
+        /* --- Chat Widget Styles --- */
+        .chat-widget {
+            /* Position relative to the .floating-container */
+            position: absolute;
+            bottom: 70px; /* Position above the chat button (55px height + 15px space) */
+            right: 0;
+            width: 300px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            
+            /* Hidden State with Animation */
+            display: none; 
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+        }
+        
+        /* Active State (Shown) */
+        .chat-widget.active {
+            /* We use 'flex' here instead of 'block' to easily manage internal elements */
+            display: flex; 
+            flex-direction: column;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .chat-header {
+            background-color: var(--color-dark-blue); /* Dark header */
+            color: white;
+            padding: 15px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .chat-header .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+        
+        .chat-body {
+            padding: 15px;
+            min-height: 80px; /* Minimum size */
+            max-height: 250px; 
+            overflow-y: auto;
+            background-color: var(--color-light-grey);
+            flex-grow: 1;
+        }
+
+        /* The initial AI message bubble */
+        .chat-message {
+            background-color: #e3f2fd; /* A light blue/system color */
+            padding: 10px 12px;
+            border-radius: 15px 15px 15px 4px; /* Message bubble shape */
+            max-width: 90%;
+            margin-bottom: 10px;
+            line-height: 1.4;
+            color: var(--color-text-dark);
+            font-size: 14px;
+        }
+        
+        .chat-input {
+            border-top: 1px solid #ddd;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .chat-input input {
+            flex-grow: 1;
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            margin-right: 8px;
+            font-size: 14px;
+        }
+        
+        .chat-input button {
+            background-color: var(--color-secondary);
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <header class="top-bar">
+        <div class="top-bar-left">
+            <span>Helpline: 139 | 1800-111-139</span>
+        </div>
+        <div class="top-bar-right">
+            <a href="#">
+                <i class="fas fa-globe"></i> हिंदी
+            </a>
+            <a href="#">Login</a>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+    <div class="nav-left">
+        <div class="logo">
+            <i class="fas fa-train"></i>
+            <span>IRCTC</span>
+        </div>
+        <span class="tagline">Indian Railway Catering and Tourism Corporation</span>
+    </div>
+    
+    <div class="nav-right">
+        <a href="#">About</a>
+        <a href="#">Business Details</a>
+        <a href="#">Tender</a>
+        <a href="#">Corporate</a>
+        <a href="#">Coordination</a>
+        <a href="#">Contact Us</a>
+        
+        <div class="dropdown-container notification-container">
+            <button id="notification-bell" class="nav-icon-button">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge">2</span>
+            </button>
+
+            <div id="notification-dropdown" class="dropdown-content notification-dropdown">
+                <h4 class="dropdown-title">Notification Preferences</h4>
+                <p class="subtitle">Choose when to receive journey reminders</p>
+
+                <div class="preference-item">
+                    <label for="pref-1-day">1 Day Before (Default)</label>
+                    <input type="checkbox" id="pref-1-day" checked>
+                </div>
+                <div class="preference-item">
+                    <label for="pref-2-days">2 Days Before</label>
+                    <input type="checkbox" id="pref-2-days">
+                </div>
+                <div class="preference-item">
+                    <label for="pref-3-days">3 Days Before</label>
+                    <input type="checkbox" id="pref-3-days">
+                </div>
+                <div class="preference-item">
+                    <label for="pref-1-week">1 Week Before</label>
+                    <input type="checkbox" id="pref-1-week">
+                </div>
+
+                <hr class="dropdown-divider">
+
+                <div class="notification-alert">
+                    <p class="train-name">Train 12345 Tomorrow</p>
+                    <p class="alert-message">Your journey is scheduled for tomorrow</p>
+                    <p class="booking-status">Booking Confirmed</p>
+                    <p class="pnr">PNR: 1234567890</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="dropdown-container profile-container">
+            <button id="profile-button" class="nav-icon-button">
+                <i class="fas fa-user-circle"></i>
+            </button>
+
+            <div id="profile-dropdown" class="dropdown-content profile-dropdown">
+                <a href="myprofile.html">My Profile</a>
+                <a href="booking_history.html">Booking History</a>
+                <a href="track_train.html">Track Train</a>
+                <a href="live_map.html">Live Map</a>
+            </div>
+        </div>
+    </div>
+</nav>
+      <div class="fixed-center-logo">
+        <img src="logo.jpg" alt="IRCTC Main Logo">
+    </div>
+
+
+    <main class="hero-section">
+        <div class="hero-overlay">
+            <div class="hero-content">
+                <h1>Book Your Train Journey with Ease</h1>
+                <p>Experience seamless railway booking with real-time availability, instant confirmation, and live tracking</p>
+                <button class="cta-button">
+                    <a href="booking_form.html">Book Train Tickets Now</a> 
+                </button>
+            </div>
+        </div>
+    </main>
+    <section class="stats-section">
+        <div class="stat-item">
+            <div class="stat-number">10M+</div>
+            <div class="stat-label">Tickets Booked</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">5000+</div>
+            <div class="stat-label">Trains Daily</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">99.9%</div>
+            <div class="stat-label">Uptime</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">Support</div>
+        </div>
+    </section>
+    <section class="services-section">
+        <div class="services-header">
+            <h2>Connecting Destinations, Inspiring Journeys</h2>
+            <p>Experience the Comfort and Efficiency of Modern Rail Travel</p>
+        </div>
+        
+        <div class="cards-container">
+            
+            <div class="service-card">
+                <div class="card-image">
+                    <img src="image.png" alt="Train Ticket">
+                </div>
+                <div class="card-content">
+                    <h3>Train Ticket</h3>
+                    <p>Book and manage corporate train travel seamlessly with IRCTC's dedicated ticketing solutions.</p>
+                    <a href="booking_form.html" class="explore-link">Explore &rarr;</a>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="card-image">
+                    <img src="bus-ticket.png" alt="Bus Ticket">
+                </div>
+                <div class="card-content">
+                    <h3>Bus Ticket</h3>
+                    <p>Effortlessly book and manage corporate bus travel with IRCTC's convenient and cost-effective solutions.</p>
+                    <a href="#" class="explore-link">Explore &rarr;</a>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="card-image">
+                    <img src="air-ticket.png" alt="Air Ticket">
+                </div>
+                <div class="card-content">
+                    <h3>Air Ticket</h3>
+                    <p>Streamline your air travel IRCTC's hassle-free booking and management services.</p>
+                    <a href="#" class="explore-link">Explore &rarr;</a>
+                </div>
+            </div>
+            
+        </div>
+
+    </section>
+    <footer>
+        <div class="footer-top">
+            
+            <div class="footer-connect">
+                <h3>Connect With Us</h3>
+                <p>Connect With Us Today for the Latest Updates and Opportunities.</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon youtube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="social-icon linkedin"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p>We're Here for You: Get in Touch Anytime, We're Just a Call or Click Away.</p>
+                <a href="#" class="contact-btn">Contact Us &rarr;</a>
+            </div>
+            
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-content-wrap">
+                <div class="footer-links">
+                    <ul>
+                        <li><a href="#">About IRCTC</a></li>
+                        <li><a href="#">Our Businesses</a></li>
+                        <li><a href="#">Investors</a></li>
+                    </ul>
+                    <ul>
+                        <li><a href="#">Insights</a></li>
+                        <li><a href="#">Vigilance</a></li>
+                        <li><a href="#">Tenders</a></li>
+                    </ul>
+                    <ul>
+                        <li><a href="#">Photo Gallery</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                    <ul>
+                        <li><a href="#">Site Map</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-illustration-wrap">
+                    <div class="stat-counter-small">
+                        <img src="home_train.jpg" alt="Statistics" class="stat-graph-placeholder">
+                        
+                    </div>
+                    <div class="train-illustration">
+                        <img src="placeholder-train-sketch.png" alt="Train tickets">
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="copyright">
+                &copy; Copyright 2024 IRCTC | CIN: L74899DL1999GOI101707 | All Rights Reserved
+            </div>
+        </div>
+        
+    </footer>
+
+    <div class="floating-container">
+        <div id="chat-widget" class="chat-widget">
+            <div class="chat-header">
+                IRCTC AI Assistant
+                <button class="close-btn" id="close-chat" aria-label="Close Chat">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="chat-body">
+                <div class="chat-message">
+                    Hello! I'm your IRCTC AI Assistant. How can I help you book your train journey today?
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" placeholder="Type your query..." />
+                <button aria-label="Send Message"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+        
+        <a id="chat-toggle-btn" class="floating-btn chat-btn" role="button" aria-expanded="false" aria-controls="chat-widget">
+            <i class="fas fa-comment-dots"></i>
+        </a>
+        
+        <a id="top-btn" class="floating-btn top-btn" href="#top" aria-label="Scroll to top">
+            <i class="fas fa-arrow-up"></i>
+        </a>
+    </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- Existing Dropdown Logic ---
+        const bellButton = document.getElementById('notification-bell');
+        const notificationDropdown = document.getElementById('notification-dropdown');
+        const profileButton = document.getElementById('profile-button');
+        const profileDropdown = document.getElementById('profile-dropdown');
+
+        function toggleDropdown(button, dropdown) {
+            // Close the other dropdown if it's open
+            if (dropdown === notificationDropdown && profileDropdown.classList.contains('active')) {
+                profileDropdown.classList.remove('active');
+            } else if (dropdown === profileDropdown && notificationDropdown.classList.contains('active')) {
+                notificationDropdown.classList.remove('active');
+            }
+            dropdown.classList.toggle('active');
+        }
+
+        bellButton.addEventListener('click', (event) => {
+            event.stopPropagation();
+            toggleDropdown(bellButton, notificationDropdown);
+        });
+
+        profileButton.addEventListener('click', (event) => {
+            event.stopPropagation();
+            toggleDropdown(profileButton, profileDropdown);
+        });
+
+        document.addEventListener('click', (event) => {
+            if (!bellButton.contains(event.target) && !notificationDropdown.contains(event.target)) {
+                if (notificationDropdown.classList.contains('active')) {
+                    notificationDropdown.classList.remove('active');
+                }
+            }
+            
+            if (!profileButton.contains(event.target) && !profileDropdown.contains(event.target)) {
+                if (profileDropdown.classList.contains('active')) {
+                    profileDropdown.classList.remove('active');
+                }
+            }
+        });
+        
+        // --- Floating Logo Scroll Logic ---
+        window.addEventListener('scroll', function() {
+            const logo = document.querySelector('.fixed-center-logo');
+            const scrollPosition = window.scrollY;
+            const scrollThreshold = 50; 
+            
+            if (logo) {
+                if (scrollPosition > scrollThreshold) {
+                    logo.classList.add('scrolled');
+                } else {
+                    logo.classList.remove('scrolled');
+                }
+            }
+        });
+
+        // --- NEW CHAT WIDGET LOGIC ---
+        const chatToggleBtn = document.getElementById('chat-toggle-btn');
+        const chatWidget = document.getElementById('chat-widget');
+        const closeChatBtn = document.getElementById('close-chat');
+
+        function toggleChat() {
+            const isActive = chatWidget.classList.contains('active');
+            
+            chatWidget.classList.toggle('active');
+            chatToggleBtn.setAttribute('aria-expanded', !isActive);
+
+            if (isActive) {
+                // If closing, set display: none after the CSS transition finishes (0.3s)
+                setTimeout(() => {
+                    chatWidget.style.display = 'none';
+                }, 300); 
+            } else {
+                // If opening, set display: flex immediately to enable the animation
+                chatWidget.style.display = 'flex';
+            }
+        }
+
+        // 1. Click on the chat button to open/close
+        chatToggleBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            toggleChat();
+        });
+
+        // 2. Click on the close button inside the chat header
+        closeChatBtn.addEventListener('click', function() {
+            if (chatWidget.classList.contains('active')) {
+                toggleChat();
+            }
+        });
+        
+        // 3. Close chat when clicking outside the widget
+        document.addEventListener('click', (event) => {
+            // Check if the click is outside the chat button AND outside the widget itself
+            if (!chatToggleBtn.contains(event.target) && !chatWidget.contains(event.target)) {
+                if (chatWidget.classList.contains('active')) {
+                    toggleChat();
+                }
+            }
+        });
+
+    });
+</script>
+
+</body>
+</html>

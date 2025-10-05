@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRCTC - Track Your Train</title>
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Link to your consolidated CSS file -->
+    <link rel="stylesheet" href="track_train.css">
+    
+    <!-- CSS for visibility toggle (Can be moved to track_train.css) -->
+    <style>
+        .hidden-content {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <div class="top-bar-left">
+            <span>Helpline: 139 | 1800-111-139</span>
+        </div>
+        <div class="top-bar-right">
+            <a href="#"><i class="fas fa-globe"></i> हिंदी</a>
+            <a href="#"><i class="fas fa-user-circle"></i> Login</a>
+        </div>
+    </div>
+
+    <!-- MAIN NAV BAR -->
+    <nav class="main-nav">
+        <div class="nav-left">
+            <div class="logo">
+                <a href="home.html"> <i class="fas fa-train"></i> IRCTC</a>
+            </div>
+            <span class="tagline">Indian Railway Catering and Tourism Corporation</span>
+        </div>
+        <div class="nav-right">
+            <a href="#">About</a>
+            <a href="#">Business Details</a>
+            <a href="#">Tender</a>
+            <a href="#">Corporate</a>
+            <a href="#">Coordination</a>
+            <a href="#">Contact Us</a>
+            <a href="#" class="icon-link">
+                <i class="fas fa-bell"></i>
+                <span class="notification">2</span>
+            </a>
+            <a href="#" class="icon-link"><i class="fas fa-user-circle"></i></a>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <div class="track-main-content">
+
+        <h1 class="main-title">Track Your Train</h1>
+
+        <!-- PNR Input Card -->
+        <div class="pnr-input-card card">
+            <label for="pnr-number">Enter PNR Number</label>
+            <div class="input-group">
+                <input type="text" id="pnr-number" placeholder="10-digit PNR number" value="9776543986">
+                <!-- IMPORTANT: Added onclick handler to call JavaScript function -->
+                <button class="track-button" onclick="showTrainStatus()">
+                    <i class="fas fa-search"></i> Track
+                </button>
+            </div>
+        </div>
+
+        <!-- Train Status Card (Starts hidden using 'hidden-content' class) -->
+        <!-- IMPORTANT: Added id 'train-status-section' -->
+        <div class="train-status-card card hidden-content" id="train-status-section">
+            <div class="status-header">
+                <h2 class="train-name">12301 - Rajdhani Express</h2>
+                <span class="status-badge running-on-time">Running on Time</span>
+            </div>
+            
+            <!-- IMPORTANT: Added id 'displayed-pnr' for JS update -->
+            <p class="pnr-info">PNR: <span id="displayed-pnr">9776543986</span></p>
+
+            <div class="status-details">
+                <div class="detail-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span class="label">Current Station</span>
+                    <span class="value">Lucknow NR</span>
+                </div>
+                <div class="separator"><i class="fas fa-plane-departure"></i></div>
+                <div class="detail-item">
+                    <i class="fas fa-location-arrow"></i>
+                    <span class="label">Next Station</span>
+                    <span class="value">Bachhrawan</span>
+                </div>
+                <div class="separator"><i class="fas fa-clock"></i></div>
+                <div class="detail-item">
+                    <i class="fas fa-history"></i>
+                    <span class="label">Delay</span>
+                    <span class="value on-time">On Time</span>
+                </div>
+            </div>
+
+            <button class="live-map-button">
+                View Live Map
+            </button>
+        </div>
+
+        <!-- Journey Timeline (Starts hidden using 'hidden-content' class) -->
+        <!-- IMPORTANT: Added id 'journey-timeline-section' -->
+        <div class="timeline-container hidden-content" id="journey-timeline-section">
+            <h2 class="timeline-title">Journey Timeline</h2>
+
+            <div class="timeline-item completed">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content card">
+                    <h3>New Delhi</h3>
+                    <p>Dep: 16:55 | Platform: 16</p>
+                </div>
+            </div>
+
+            <div class="timeline-item completed">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content card">
+                    <h3>Gaziabad</h3>
+                    <p>Arr: 22:30 | Dep: 22:35 | Platform: 3</p>
+                </div>
+            </div>
+
+            <div class="timeline-item current">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content card current-card">
+                    <h3>Lucknow</h3>
+                    <p>Arr: 05:15 | Dep: 05:20 | Platform: 5</p>
+                    <span class="current-indicator">Current</span>
+                </div>
+            </div>
+
+            <div class="timeline-item upcoming">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content card">
+                    <h3>Bhadohi</h3>
+                    <p>Arr: 07:10 | Dep: 07:15 | Platform: 2</p>
+                </div>
+            </div>
+
+            <div class="timeline-item upcoming">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content card">
+                    <h3>Varanasi Jn</h3>
+                    <p>Arr: 11:35 | Platform: 9</p>
+                </div>
+            </div>
+        </div>
+
+    </div> <!-- CLOSES track-main-content -->
+    
+    <!-- *** FLOATING ACTION BUTTONS REMOVED HERE *** -->
+
+    <!-- JAVASCRIPT BLOCK -->
+    <script>
+        // Function to show the train status and timeline when 'Track' is clicked
+        // and hide them if the input is invalid.
+        function showTrainStatus() {
+            const pnrInput = document.getElementById('pnr-number');
+            const statusSection = document.getElementById('train-status-section');
+            const timelineSection = document.getElementById('journey-timeline-section');
+            const displayedPnr = document.getElementById('displayed-pnr');
+
+            // Simple PNR validation (check for 10 digits)
+            if (pnrInput.value.length !== 10 || isNaN(pnrInput.value)) {
+                // Since alert() is not allowed, we'll log an error and ensure content is hidden
+                console.error("Invalid PNR: Please enter a valid 10-digit PNR number.");
+                // Use a custom UI element for user feedback instead of console.error in a real app
+                
+                statusSection.classList.add('hidden-content');
+                timelineSection.classList.add('hidden-content');
+                return;
+            }
+
+            // 2. Display the relevant sections by removing the hidden class
+            statusSection.classList.remove('hidden-content');
+            timelineSection.classList.remove('hidden-content');
+
+            // 3. Update the displayed PNR number
+            displayedPnr.textContent = pnrInput.value;
+        }
+    </script>
+
+</body>
+</html>

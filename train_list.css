@@ -1,0 +1,253 @@
+/* Basic Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #1a1a1a; /* Dark background */
+    color: #fff;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* --- Navigation Bar Styles (From previous examples) --- */
+.top-bar {
+    background-color: #0b2241; display: flex; justify-content: space-between;
+    align-items: center; padding: 8px 30px; font-size: 14px;
+}
+.top-bar a { margin-left: 20px; color: #fff; opacity: 0.8; }
+.main-nav {
+    background-color: #0d2c56; display: flex; justify-content: space-between;
+    align-items: center; padding: 15px 30px;
+}
+.nav-left, .logo { display: flex; align-items: center; }
+.logo i { font-size: 32px; margin-right: 5px; }
+.tagline { font-size: 13px; opacity: 0.7; margin-left: 15px;}
+.nav-right a { color: #fff; margin-left: 25px; font-size: 15px; opacity: 0.9; }
+
+/* --- Main Content Layout --- */
+.booking-main-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px 80px;
+}
+
+/* --- Progress Bar Styling (Updated classes) --- */
+.progress-bar-container {
+    display: flex; align-items: center; justify-content: center;
+    width: 80%; max-width: 900px; margin-bottom: 50px;
+}
+.step { display: flex; flex-direction: column; align-items: center; position: relative; color: #888; }
+.step-number {
+    width: 30px; height: 30px; border-radius: 50%; background-color: #444;
+    display: flex; justify-content: center; align-items: center; font-size: 14px;
+}
+.step.complete .step-number { background-color: #0f8021; color: #fff; }
+.step.complete .step-name { color: #fff; }
+.step.active .step-number { background-color: #ff6600; color: #fff; }
+.step.active .step-name { color: #fff; font-weight: bold; }
+.line { flex-grow: 1; height: 2px; background-color: #444; margin: 0 -15px; z-index: 1; }
+.line.active { background-color: #ff6600; }
+
+
+/* --- Train List Container and Header --- */
+.train-list-container {
+    background-color: #262626; /* Dark card background */
+    border-radius: 8px;
+    width: 90%;
+    max-width: 800px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+}
+
+.train-list-header-bar {
+    background-color: #0d2c56; /* Dark blue bar */
+    padding: 15px 30px;
+    border-bottom: 1px solid #1a1a1a;
+}
+.train-list-header-bar h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+.journey-info {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+
+/* --- Individual Train Card Styling --- */
+.train-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    border-bottom: 1px solid #333; /* Separator between cards */
+}
+
+/* Left side (Details) */
+.train-details {
+    flex-grow: 1;
+}
+.train-name-wrap {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+.train-icon {
+    margin-right: 5px;
+    color: #ff6600; /* Orange train icon */
+}
+
+.timing-details {
+    display: flex;
+    gap: 40px;
+}
+
+.time-item {
+    font-size: 14px;
+}
+.time-value {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+.time-label {
+    opacity: 0.7;
+}
+.duration-icon {
+    margin-right: 5px;
+    color: #999;
+}
+
+/* Right side (Fare and Availability) */
+.train-fare-availability {
+    text-align: right;
+    width: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.fare-info {
+    margin-bottom: 10px;
+}
+.fare-label {
+    font-size: 12px;
+    opacity: 0.7;
+    display: block;
+}
+.fare-value {
+    font-size: 24px;
+    font-weight: bold;
+    color: #ff6600; /* Orange fare */
+}
+
+.availability-info {
+    margin-bottom: 15px;
+    line-height: 1.3;
+}
+.availability-percent {
+    font-size: 14px;
+    font-weight: bold;
+    display: block;
+}
+.seats-left {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+/* Availability Colors (Matching calendar styles) */
+.availability-info.high { color: #0f8021; } /* Green */
+.availability-info.medium { color: #ffc107; } /* Yellow/Amber */
+.availability-info.low { color: #ff0000; } /* Red */
+
+.select-btn {
+    background-color: #ff6600;
+    color: #fff;
+    border: none;
+    padding: 8px 25px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.select-btn:hover {
+    background-color: #e65c00;
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 700px) {
+    .train-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px 15px;
+    }
+    .train-details {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+    .timing-details {
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+    .time-item {
+        flex: 1 1 30%; /* Allow items to wrap */
+    }
+    .train-fare-availability {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        text-align: left;
+        padding-top: 15px;
+        border-top: 1px solid #333;
+    }
+    .fare-info {
+        margin-bottom: 0;
+    }
+    .availability-info {
+        text-align: center;
+        margin-bottom: 0;
+    }
+    .select-btn {
+        padding: 8px 15px;
+    }
+}
+/* ... (All existing CSS for train-list.css goes here) ... */
+
+/* --- New Footer/Back Button Styling --- */
+
+.train-list-footer {
+    background-color: #262626; /* Same as card background */
+    padding: 20px 30px;
+    text-align: center; /* Center the back button if it's the only element */
+}
+
+.back-to-calendar-btn {
+    background: none;
+    border: none;
+    color: #ff6600; /* Orange color */
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 10px 15px;
+    transition: opacity 0.2s;
+}
+
+.back-to-calendar-btn i {
+    margin-right: 8px;
+}
+
+.back-to-calendar-btn:hover {
+    opacity: 0.8;
+}
+
+/* Note: Ensure the existing media queries in train-list.css are also present
+   to maintain responsiveness for the new cards. */
